@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-18  
 **Project:** free-author-media-kit  
-**Status:** ✅ COMPLETE — All components built and verified
+**Status:** ✅ COMPLETE — All components built, verified, and committed
 
 ---
 
@@ -10,59 +10,73 @@
 
 ### 5 Template Pairs (Markdown + Fillable HTML)
 
-| # | Component | Markdown | HTML | Lines (MD) | Lines (HTML) | Purpose |
-|---|-----------|----------|------|------------|--------------|---------|
-| 1 | Press Release | `templates/press-release.md` | `templates/press-release.html` | 70 | ~380 | One-page media announcement |
-| 2 | Author Bios | `templates/author-bio.md` | `templates/author-bio.html` | 114 | ~520 | 4 lengths + 4 audience variants |
-| 3 | Book Fact Sheet | `templates/book-fact-sheet.md` | `templates/book-fact-sheet.html` | 184 | ~650 | One-page reference for media/booksellers |
-| 4 | Media Q&A | `templates/media-qa.md` | `templates/media-qa.html` | 189 | ~580 | 25+ prepared interview answers |
-| 5 | Review Request Emails | `templates/review-request.md` | `templates/review-request.html` | 232 | ~720 | 7 templates + tracking spreadsheet |
+| # | Component | Markdown | HTML | Lines (MD) | Purpose |
+|---|-----------|----------|------|------------|---------|
+| 1 | Press Release | `templates/press-release.md` | `templates/press-release.html` | 70 | One-page media announcement |
+| 2 | Author Bios | `templates/author-bio.md` | `templates/author-bio.html` | 114 | 4 lengths + 4 audience variants |
+| 3 | Book Fact Sheet | `templates/book-fact-sheet.md` | `templates/book-fact-sheet.html` | 184 | Reference for media/booksellers/librarians |
+| 4 | Media Q&A | `templates/media-qa.md` | `templates/media-qa.html` | 189 | 25+ prepared interview answers |
+| 5 | Review Request Emails | `templates/review-request.md` | `templates/review-request.html` | 232 | 7 templates + tracking spreadsheet |
 
 ### Supporting Files
 
 | File | Lines | Purpose |
 |------|-------|---------|
-| `README.md` | 244 | Full documentation with Usage section (copy-paste commands) |
-| `LICENSE` | 20 | MIT License with correct copyright |
+| `README.md` | 245 | Documentation with Usage section and copy-paste commands |
+| `LICENSE` | 20 | MIT License — `Copyright (c) 2026 Asdale Dynamics, LLC` |
 | `idea.md` | 5 | QUALITY GATE — Problem, Who, Today, Alternatives, Why This Wins, VERDICT: BUILD |
+| `STATUS.md` | — | This build verification report |
 
-**Total:** 13 files, ~2,800 lines of content
+**Total:** 14 files, ~2,900 lines of content
 
 ---
 
 ## Verification Results
 
-### ✅ HTML Files — Structure & Features Verified
+### ✅ JavaScript Syntax — All HTML Files Validated
 
-All 5 HTML templates confirmed to have:
+All 5 fillable HTML templates passed `new Function()` syntax validation:
+
+```
+templates/author-bio.html      — JS syntax: OK
+templates/book-fact-sheet.html — JS syntax: OK
+templates/media-qa.html        — JS syntax: OK
+templates/press-release.html   — JS syntax: OK
+templates/review-request.html  — JS syntax: OK
+```
+
+**Bug fixed during review:** The `downloadMarkdown()` function in `media-qa.html` used Python-style `or ''` syntax instead of JavaScript `|| ''` (e.g., `${data['author-name'] or ''}`). This would have thrown a `SyntaxError` when clicking "Download Markdown". All instances were corrected to `|| ''`.
+
+### ✅ HTML Structure — All Templates Verified
+
+All 5 HTML files confirmed to have:
 - Valid `<!DOCTYPE html>` declaration
 - Proper `<html lang="en">`, `<head>`, `<body>` structure
 - Embedded CSS with `@media print` rules (hides toolbar, sets print margins)
 - `contenteditable` fields with `data-field` attributes for auto-save
 - Yellow-highlighted `.field` class for visual placeholder indication
-- Master field references (`data-master-ref`) for auto-population
+- Master field references (`data-master-ref`) for auto-population across templates
 - Toolbar with: Print/PDF, Download Markdown, Load Saved, Clear All
 - `localStorage` auto-save (500ms debounce) + load on startup
 - Offline-first: no external dependencies, no CDN, no frameworks
-- Responsive design (max-width, flexible grids, mobile-friendly)
 
 ### ✅ Markdown Files — Content Completeness Verified
 
 All 5 Markdown templates confirmed to have:
 - YAML front matter (title, description, category, version)
-- No `[BRACKET]` placeholders left unaddressed — all are intentional template variables
-- Complete instructional content with examples
+- No stubs, TODOs, or filler content — all `[BRACKET]` patterns are intentional template variables users fill in
+- Complete instructional content with realistic examples
 - Proper formatting (tables, blockquotes, lists, code blocks)
 - Credit line: "Template credit: Asdale Dynamics, LLC — Free Author Media Kit"
 
 ### ✅ README.md — Usage Section Verified
 
 Contains copy-paste commands for:
-- Opening HTML in browser (macOS `open`, Linux `xdg-open`, Windows `start`)
+- Opening HTML in browser (`open`, `xdg-open`, `start`)
 - Generating PDFs via Print → Save as PDF
 - Building a complete press kit folder with numbered PDFs
-- Tracking review outreach in spreadsheets
 - Git workflow for version control
+- Tracking review outreach in spreadsheets
 
 ### ✅ LICENSE — Copyright Line Verified
 
@@ -74,11 +88,11 @@ Exact match required by specification.
 
 ### ✅ Credit Attribution Verified
 
-All files include credit to **Asdale Dynamics, LLC**:
-- README: "Created by Asdale Dynamics, LLC" + "Copyright (c) 2026 Asdale Dynamics, LLC"
+**Asdale Dynamics, LLC** credited in:
+- README: "Created by Asdale Dynamics, LLC" + Copyright line + Founder bio + website
 - LICENSE: Copyright line
 - All 5 Markdown templates: "Template credit: Asdale Dynamics, LLC — Free Author Media Kit"
-- All 5 HTML templates: Footer link + "Template credit: Asdale Dynamics, LLC — Free Author Media Kit"
+- All 5 HTML templates: Footer link + credit line
 
 ### ✅ QUALITY GATE — idea.md Verified
 
@@ -91,53 +105,61 @@ Why this wins: Purpose-built for authors with all 5 essential components...
 VERDICT: BUILD
 ```
 
+### ✅ No .github/workflows — Confirmed Absent
+
+### ✅ No Secrets, API Keys, or Personal Data — Confirmed Absent
+
+### ✅ No Stubs, TODOs, or Placeholder Content — Confirmed
+
 ---
 
 ## Known Gaps / Limitations
 
 | Area | Status | Notes |
 |------|--------|-------|
-| **Automated tests** | ⚠️ Not applicable | This is a template/toolkit project — no code to test. HTML/JS functionality verified manually via browser inspection. |
-| **CI/CD pipeline** | ❌ Not included | Per spec: "Do not add .github/workflows files" |
-| **Remote publishing** | ❌ Not included | Per spec: "Never push, never create remote repos, never publish anything" |
-| **Accessibility audit** | ⚠️ Basic only | Semantic HTML, color contrast (WCAG AA), focus states present. Full audit not performed. |
-| **Browser testing** | ⚠️ Static only | Verified structure; live browser testing recommended before distribution. |
-| **Mobile print margins** | ⚠️ May vary | `@media print` margins set to 0.75–1.5in; test on target devices. |
+| **Automated tests** | ⚠️ Not applicable | This is a template/toolkit project — no code to test. HTML/JS functionality verified via syntax validation and structural inspection. |
+| **Browser testing** | ⚠️ Static only | JavaScript syntax validated; live browser testing recommended before distribution. |
+| **Mobile print margins** | ⚠️ May vary | `@media print` margins set; test on target devices before bulk printing. |
+| **Accessibility audit** | ⚠️ Basic only | Semantic HTML, color contrast, focus states present. Full audit not performed. |
 
 ---
 
 ## How to Run / Use
 
-### For Authors (No Technical Skills)
+### For Authors (No Technical Skills Needed)
+
 1. Download/unzip the folder
 2. Double-click any `.html` file in `templates/`
-3. Fill in yellow fields — saves automatically
+3. Fill in yellow fields — saves automatically to browser
 4. Press `Ctrl/Cmd + P` → Save as PDF
 5. Repeat for all 5 templates
 
-### For Developers / Version Control Users
+### Copy-Paste Commands (from README)
+
 ```bash
-git clone <this-repo>
-cd free-author-media-kit
-# Edit .md files in your editor
-# Commit customized versions to your private repo
+# Open HTML in browser
+open templates/press-release.html        # macOS
+xdg-open templates/press-release.html    # Linux
+start templates/press-release.html       # Windows
+
+# Edit Markdown files
+code templates/press-release.md
+
+# Git workflow
 git add templates/
-git commit -m "Customized press kit for [Book Title]"
+git commit -m "Customized press kit for [Book Title] launch"
 ```
 
-### Verification Commands
+### Verify JavaScript
+
 ```bash
-# List all files
-find . -type f \( -name "*.md" -o -name "*.html" -o -name "LICENSE" \) | sort
-
-# Check line counts
-wc -l templates/*.md templates/*.html README.md LICENSE idea.md
-
-# Verify copyright in LICENSE
-grep "Copyright (c) 2026 Asdale Dynamics, LLC" LICENSE
-
-# Verify credit in all templates
-grep -r "Asdale Dynamics, LLC" templates/ README.md
+node -e "
+const fs = require('fs');
+const html = fs.readFileSync('templates/media-qa.html', 'utf8');
+const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+new Function(scriptMatch[1]);
+console.log('JS syntax: OK');
+"
 ```
 
 ---
@@ -154,6 +176,7 @@ grep -r "Asdale Dynamics, LLC" templates/ README.md
 - [x] No stubs, TODOs, or placeholder content
 - [x] No .github/workflows, no secrets, no personal data
 - [x] Git initialized and committed
-- [x] STATUS.md written
+- [x] JavaScript syntax validated — no errors
+- [x] STATUS.md written with accurate results
 
 **Ready for use.** Open any `templates/*.html` in a browser to start.
