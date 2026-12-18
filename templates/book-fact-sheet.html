@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Fact Sheet — Free Author Media Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; background: #fff; }
+  @media print { body { margin: 0; padding: 0.75in; } .no-print { display: none !important; } }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #111; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; border-bottom: 3px double #111; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 0.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: #374151; }
+  p { margin: 0.75rem 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote { border-left: 3px solid #2563eb; padding: 0.75rem 1rem; margin: 1rem 0; background: #eff6ff; border-radius: 0 6px 6px 0; color: #1e3a5f; }
+  .field { background: #fef3c7; border: 1px solid #fcd34d; padding: 0.1rem 0.3rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; min-width: 6ch; display: inline-block; }
+  .field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; }
+  textarea.field { display: block; width: 100%; min-height: 60px; padding: 0.5rem; font-family: inherit; font-size: 0.95rem; line-height: 1.6; resize: vertical; border: 1px solid #d1d5db; border-radius: 6px; background: #fef3c7; }
+  textarea.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  input.field, select.field { padding: 0.35rem 0.5rem; font-family: inherit; font-size: 0.95rem; border: 1px solid #fcd34d; border-radius: 4px; background: #fef3c7; min-width: 120px; }
+  input.field:focus, select.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; width: 30%; }
+  td { background: #fff; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .checklist-table td:first-child { width: 40px; text-align: center; }
+  .section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; z-index: 100; margin: -2rem -1.5rem 1.5rem; }
+  @media print { .toolbar { display: none !important; } }
+  button { padding: 0.5rem 1rem; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+  button:hover { background: #f3f4f6; border-color: #9ca3af; }
+  button.primary { background: #2563eb; color: white; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .hint { font-size: 0.75rem; color: #9ca3af; font-style: italic; }
+  .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+  .card h4 { margin-top: 0; font-size: 0.9rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+  .badge-ready { background: #dcfce7; color: #166534; }
+  .badge-progress { background: #fef3c7; color: #92400e; }
+  .badge-na { background: #f3f4f6; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="downloadMarkdown()">⬇️ Download Markdown</button>
+  <button onclick="loadFromStorage()">📂 Load Saved</button>
+  <button onclick="clearAll()">🗑️ Clear All</button>
+  <span class="hint" style="margin-left:auto; align-self:center;">Tab between fields • Auto-saves • Checkboxes track asset status</span>
+</div>
+
+<h1>Book Fact Sheet: <span class="field" contenteditable data-field="book-title">Book Title</span></h1>
+<p style="text-align:center; color:#4b5563; margin-top:0;"><em><span class="field" contenteditable data-field="subtitle">Subtitle</span></em> by <strong><span class="field" contenteditable data-field="author-name">Your Name</span></strong> | Pronouns: <span class="field" contenteditable data-field="pronouns">he/him</span></p>
+
+<div class="section">
+  <h2>Quick Reference</h2>
+  <table>
+    <tr><th>Publisher / Imprint</th><td><input type="text" class="field" data-field="publisher" placeholder="Publisher Name or Independently Published"></td></tr>
+    <tr><th>Publication Date</th><td><input type="text" class="field" data-field="pub-date" placeholder="Month Day, Year"></td></tr>
+    <tr><th>ISBN-13 (Paperback)</th><td><input type="text" class="field" data-field="isbn-pb" placeholder="978-X-XXXX-XXXX-X"></td></tr>
+    <tr><th>ISBN-13 (Hardcover)</th><td><input type="text" class="field" data-field="isbn-hc" placeholder="978-X-XXXX-XXXX-X"></td></tr>
+    <tr><th>ISBN-13 (Ebook)</th><td><input type="text" class="field" data-field="isbn-eb" placeholder="978-X-XXXX-XXXX-X"></td></tr>
+    <tr><th>ISBN-13 (Audiobook)</th><td><input type="text" class="field" data-field="isbn-ab" placeholder="978-X-XXXX-XXXX-X"></td></tr>
+    <tr><th>Page Count</th><td><input type="text" class="field" data-field="pages" placeholder="XXX pages"></td></tr>
+    <tr><th>Trim Size</th><td><input type="text" class="field" data-field="trim" placeholder='6" × 9"'></td></tr>
+    <tr><th>Price (Paperback)</th><td><input type="text" class="field" data-field="price-pb" placeholder="$XX.XX USD"></td></tr>
+    <tr><th>Price (Hardcover)</th><td><input type="text" class="field" data-field="price-hc" placeholder="$XX.XX USD"></td></tr>
+    <tr><th>Price (Ebook)</th><td><input type="text" class="field" data-field="price-eb" placeholder="$XX.XX USD"></td></tr>
+    <tr><th>Price (Audiobook)</th><td><input type="text" class="field" data-field="price-ab" placeholder="$XX.XX USD"></td></tr>
+    <tr><th>Genre / BISAC</th><td><input type="text" class="field" data-field="genre" placeholder="FIC000000 / COM000000"></td></tr>
+    <tr><th>Target Audience</th><td><select class="field" data-field="audience"><option value="">Select</option><option>Adult</option><option>Young Adult (14+)</option><option>Middle Grade (8–12)</option><option>Children's Picture Book</option></select></td></tr>
+    <tr><th>Language</th><td><input type="text" class="field" data-field="language" placeholder="English"></td></tr>
+    <tr><th>Series</th><td><input type="text" class="field" data-field="series" placeholder="Standalone / Book X of Y in Series Name"></td></tr>
+    <tr><th>LCCN</th><td><input type="text" class="field" data-field="lccn" placeholder="Library of Congress Control Number (if applicable)"></td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Distribution & Availability</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Print Distribution</h4>
+      <select class="field" data-field="dist-print" style="width:100%;"><option value="">Select</option><option>Ingram</option><option>Baker & Taylor</option><option>Amazon KDP Expanded</option><option>Direct only</option><option>Other</option></select>
+    </div>
+    <div class="card">
+      <h4>Ebook Distribution</h4>
+      <select class="field" data-field="dist-ebook" style="width:100%;"><option value="">Select</option><option>Amazon KDP</option><option>Draft2Digital</option><option>Kobo Writing Life</option><option>Smashwords</option><option>Direct</option><option>Other</option></select>
+    </div>
+    <div class="card">
+      <h4>Audiobook Distribution</h4>
+      <select class="field" data-field="dist-audio" style="width:100%;"><option value="">Select</option><option>ACX</option><option>Findaway Voices</option><option>Authors Republic</option><option>Direct</option><option>Other</option></select>
+    </div>
+    <div class="card">
+      <h4>Wholesale Discount</h4>
+      <select class="field" data-field="wholesale" style="width:100%;"><option value="">Select</option><option>40%</option><option>55%</option><option>Other</option></select>
+    </div>
+    <div class="card">
+      <h4>Returnable</h4>
+      <select class="field" data-field="returnable" style="width:100%;"><option value="">Select</option><option>Yes</option><option>No</option></select>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Retail Links</h3>
+  <table>
+    <tr><th>Amazon</th><td><input type="url" class="field" data-field="link-amazon" placeholder="https://amazon.com/dp/..."></td></tr>
+    <tr><th>Bookshop.org</th><td><input type="url" class="field" data-field="link-bookshop" placeholder="https://bookshop.org/books/..."></td></tr>
+    <tr><th>Barnes & Noble</th><td><input type="url" class="field" data-field="link-bn" placeholder="https://barnesandnoble.com/w/..."></td></tr>
+    <tr><th>Kobo</th><td><input type="url" class="field" data-field="link-kobo" placeholder="https://kobo.com/ebook/..."></td></tr>
+    <tr><th>Apple Books</th><td><input type="url" class="field" data-field="link-apple" placeholder="https://books.apple.com/..."></td></tr>
+    <tr><th>Google Play</th><td><input type="url" class="field" data-field="link-google" placeholder="https://play.google.com/store/books/..."></td></tr>
+    <tr><th>Direct from Author</th><td><input type="url" class="field" data-field="link-direct" placeholder="https://yourwebsite.com/buy"></td></tr>
+    <tr><th>Local Bookstore Finder</th><td><input type="url" class="field" data-field="link-indie" placeholder="https://indiebound.org/... or Bookshop.org affiliate"></td></tr>
+  </table>
+
+  <h3 style="margin-top:1rem;">Library Ordering</h3>
+  <p><textarea class="field" data-field="library-ordering" placeholder="Available via Ingram / Baker & Taylor / OverDrive / Hoopla / Bibliotheca — specify which"></textarea></p>
+</div>
+
+<div class="section">
+  <h2>Book Description</h2>
+  <h3>Short (≤50 words — catalogs, metadata, tweets)</h3>
+  <p><textarea class="field" data-field="desc-short" placeholder="One punchy sentence + one supporting clause. No fluff."></textarea></p>
+
+  <h3>Medium (150–200 words — back cover, retailer pages, press kits)</h3>
+  <p><textarea class="field" data-field="desc-medium" placeholder="Hook → premise → stakes → promise. Present tense. Third person. No 'This book is about...'"></textarea></p>
+
+  <h3>Long (300–400 words — website, proposals, review pitches)</h3>
+  <p><textarea class="field" data-field="desc-long" placeholder="Full jacket copy. Hook → world/premise → protagonist/guide → central conflict → what reader gains → author credibility closer. End with 'Perfect for readers of [Comp 1] and [Comp 2].'"></textarea></p>
+</div>
+
+<div class="section">
+  <h2>Comparative Titles (Comp Titles)</h2>
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Year</th><th>Why It's a Comp</th></tr></thead>
+    <tbody>
+      <tr><td><input type="text" class="field" data-field="comp1-title" placeholder="Comp Title 1"></td><td><input type="text" class="field" data-field="comp1-author" placeholder="Author"></td><td><input type="text" class="field" data-field="comp1-year" placeholder="Year"></td><td><input type="text" class="field" data-field="comp1-why" placeholder="Shared audience / tone / topic / structure"></td></tr>
+      <tr><td><input type="text" class="field" data-field="comp2-title" placeholder="Comp Title 2"></td><td><input type="text" class="field" data-field="comp2-author" placeholder="Author"></td><td><input type="text" class="field" data-field="comp2-year" placeholder="Year"></td><td><input type="text" class="field" data-field="comp2-why" placeholder="Shared audience / tone / topic / structure"></td></tr>
+      <tr><td><input type="text" class="field" data-field="comp3-title" placeholder="Comp Title 3"></td><td><input type="text" class="field" data-field="comp3-author" placeholder="Author"></td><td><input type="text" class="field" data-field="comp3-year" placeholder="Year"></td><td><input type="text" class="field" data-field="comp3-why" placeholder="Shared audience / tone / topic / structure"></td></tr>
+      <tr><td><input type="text" class="field" data-field="comp4-title" placeholder="Comp Title 4"></td><td><input type="text" class="field" data-field="comp4-author" placeholder="Author"></td><td><input type="text" class="field" data-field="comp4-year" placeholder="Year"></td><td><input type="text" class="field" data-field="comp4-why" placeholder="Shared audience / tone / topic / structure"></td></tr>
+      <tr><td><input type="text" class="field" data-field="comp5-title" placeholder="Comp Title 5"></td><td><input type="text" class="field" data-field="comp5-author" placeholder="Author"></td><td><input type="text" class="field" data-field="comp5-year" placeholder="Year"></td><td><input type="text" class="field" data-field="comp5-why" placeholder="Shared audience / tone / topic / structure"></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Positioning Statement:</strong> <input type="text" class="field" data-field="positioning" placeholder="For readers of [Comp 1] who want [differentiator: more practical / less technical / deeper research / fresh voice / specific angle]." style="width:100%; min-width:0;"></p>
+</div>
+
+<div class="section">
+  <h2>Key Selling Points (5–7 bullets)</h2>
+  <ol>
+    <li><input type="text" class="field" data-field="selling1" placeholder="Unique angle, gap filled, or problem solved" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling2" placeholder="Author credibility — specific, not generic" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling3" placeholder="Timeliness — trend, event, cultural moment" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling4" placeholder="Format/structure innovation — workbook, diagrams, step-by-step, case studies" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling5" placeholder="Platform/reach — newsletter size, speaking, media clips, community" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling6" placeholder="Endorsement/blurb — notable name, outlet, or early review" style="width:100%; min-width:0;"></li>
+    <li><input type="text" class="field" data-field="selling7" placeholder="Supplemental materials — companion site, templates, video course, discussion guide" style="width:100%; min-width:0;"></li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>Endorsements & Early Praise</h2>
+  <div style="display:grid; gap:0.75rem; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">
+    <blockquote contenteditable data-field="blurb1"><span class="field" placeholder="Quote">"[Quote]"</span> — <strong><span class="field" placeholder="Name">[Name]</span></strong>, <span class="field" placeholder="Title/Role">[Title/Role]</span>, <span class="field" placeholder="Affiliation">[Affiliation]</span></blockquote>
+    <blockquote contenteditable data-field="blurb2"><span class="field" placeholder="Quote">"[Quote]"</span> — <strong><span class="field" placeholder="Name">[Name]</span></strong>, <span class="field" placeholder="Title/Role">[Title/Role]</span>, <span class="field" placeholder="Affiliation">[Affiliation]</span></blockquote>
+    <blockquote contenteditable data-field="blurb3"><span class="field" placeholder="Quote">"[Quote]"</span> — <strong><span class="field" placeholder="Name">[Name]</span></strong>, <span class="field" placeholder="Title/Role">[Title/Role]</span>, <span class="field" placeholder="Affiliation">[Affiliation]</span></blockquote>
+  </div>
+  <p class="hint">Add more as received. Keep each under 50 words. Attribute fully.</p>
+</div>
+
+<div class="section">
+  <h2>Author Information</h2>
+  <table>
+    <tr><th>Name</th><td><input type="text" class="field" data-field="author-name-2" data-master-ref="author-name" placeholder="Your Name"></td></tr>
+    <tr><th>Pronouns</th><td><input type="text" class="field" data-field="pronouns-2" data-master-ref="pronouns" placeholder="he/him / she/her / they/them"></td></tr>
+    <tr><th>Location</th><td><input type="text" class="field" data-field="location" placeholder="City, State, Country"></td></tr>
+    <tr><th>Website</th><td><input type="url" class="field" data-field="website" placeholder="https://yourwebsite.com"></td></tr>
+    <tr><th>Media Contact</th><td><input type="email" class="field" data-field="media-email" placeholder="press@yourdomain.com"></td></tr>
+    <tr><th>Newsletter</th><td><input type="text" class="field" data-field="newsletter" placeholder="URL + subscriber count"></td></tr>
+    <tr><th>Social</th><td><input type="text" class="field" data-field="social" placeholder="Platform: @handle — follower count"></td></tr>
+    <tr><th>Previous Books</th><td><textarea class="field" data-field="prev-books" placeholder="Title (Publisher, Year) — one-line accolade each" rows="3"></textarea></td></tr>
+    <tr><th>Speaking Topics</th><td><textarea class="field" data-field="speaking" placeholder="3–5 topics with 1-line descriptions" rows="3"></textarea></td></tr>
+    <tr><th>Availability</th><td><input type="text" class="field" data-field="availability" placeholder="Virtual / In-person / Both — regions, notice required"></td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Marketing & Publicity Assets</h2>
+  <table class="checklist-table">
+    <thead><tr><th style="width:40px;">✓</th><th>Asset</th><th>Status</th><th>Link / Notes</th></tr></thead>
+    <tbody>
+      <tr><td><input type="checkbox" data-field="asset1-done" class="no-print"></td><td>High-res cover (300 DPI, JPEG + PNG)</td><td><select class="field" data-field="asset1-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset1-link" placeholder="Drive/Folder link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset2-done" class="no-print"></td><td>Author headshots (300 DPI, 3+ poses)</td><td><select class="field" data-field="asset2-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset2-link" placeholder="Drive/Folder link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset3-done" class="no-print"></td><td>Interior sample (Chapter 1 + TOC)</td><td><select class="field" data-field="asset3-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset3-link" placeholder="PDF link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset4-done" class="no-print"></td><td>Press release</td><td><select class="field" data-field="asset4-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset4-link" placeholder="Markdown/PDF link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset5-done" class="no-print"></td><td>Author bios (4 lengths)</td><td><select class="field" data-field="asset5-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset5-link" placeholder="Markdown/HTML link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset6-done" class="no-print"></td><td>Media Q&A</td><td><select class="field" data-field="asset6-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset6-link" placeholder="Markdown/HTML link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset7-done" class="no-print"></td><td>Review request email template</td><td><select class="field" data-field="asset7-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset7-link" placeholder="Markdown/HTML link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset8-done" class="no-print"></td><td>Discussion/Book club guide</td><td><select class="field" data-field="asset8-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset8-link" placeholder="PDF link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset9-done" class="no-print"></td><td>Social media graphics (IG, Twitter, Bluesky)</td><td><select class="field" data-field="asset9-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset9-link" placeholder="Canva/Drive link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset10-done" class="no-print"></td><td>Video trailer / author intro (60–90 sec)</td><td><select class="field" data-field="asset10-status"><option value="ready">Ready</option><option value="progress" selected>In progress</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset10-link" placeholder="YouTube/Vimeo link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset11-done" class="no-print"></td><td>NetGalley / Edelweiss listing</td><td><select class="field" data-field="asset11-status"><option value="live">Live</option><option value="pending" selected>Pending</option><option value="na">N/A</option></select></td><td><input type="url" class="field" data-field="asset11-link" placeholder="Link"></td></tr>
+      <tr><td><input type="checkbox" data-field="asset12-done" class="no-print"></td><td>Goodreads giveaway</td><td><select class="field" data-field="asset12-status"><option value="scheduled">Scheduled</option><option value="live">Live</option><option value="done">Done</option><option value="na" selected>N/A</option></select></td><td><input type="text" class="field" data-field="asset12-link" placeholder="Dates"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Timeline & Milestones</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Milestone</th></tr></thead>
+    <tbody>
+      <tr><td><input type="text" class="field" data-field="milestone1-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone1-desc" placeholder="Cover reveal"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone2-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone2-desc" placeholder="ARCs / review copies ship"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone3-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone3-desc" placeholder="NetGalley / Edelweiss live"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone4-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone4-desc" placeholder="Pre-order campaign launch"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone5-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone5-desc" placeholder="Podcast tour begins"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone6-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone6-desc" placeholder="Virtual launch event"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone7-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone7-desc" placeholder="Publication Day" style="font-weight:600;"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone8-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone8-desc" placeholder="Goodreads giveaway ends"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone9-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone9-desc" placeholder="First blog tour stop"></td></tr>
+      <tr><td><input type="text" class="field" data-field="milestone10-date" placeholder="Date"></td><td><input type="text" class="field" data-field="milestone10-desc" placeholder="Library/conference appearance"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Rights & Subsidiary Information</h2>
+  <table>
+    <tr><th>Agent</th><td><input type="text" class="field" data-field="agent" placeholder="Name, Agency, Email — or Unagented"></td></tr>
+    <tr><th>Rights Held by Author</th><td><input type="text" class="field" data-field="rights-held" placeholder="World English / World All Languages / North America Only / etc."></td></tr>
+    <tr><th>Rights Sold</th><td><input type="text" class="field" data-field="rights-sold" placeholder="Territory / Language / Publisher / Date — or None yet"></td></tr>
+    <tr><th>Audio Rights</th><td><input type="text" class="field" data-field="audio-rights" placeholder="Held by author / Sold to / Produced independently"></td></tr>
+    <tr><th>Film/TV Rights</th><td><input type="text" class="field" data-field="film-rights" placeholder="Held by author / Agent shopping / Optioned by"></td></tr>
+    <tr><th>Translation Inquiries</th><td><input type="email" class="field" data-field="translation-email" placeholder="Agent email / Author email"></td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>For Booksellers & Librarians (Ordering Cheat Sheet)</h2>
+  <table>
+    <tr><th>Best customer</th><td><textarea class="field" data-field="bookseller-customer" placeholder="Describe ideal reader in one sentence" rows="2"></textarea></td></tr>
+    <tr><th>Shelving suggestion</th><td><input type="text" class="field" data-field="bookseller-shelving" placeholder="Fiction > Genre / Nonfiction > Topic / Local Author section"></td></tr>
+    <tr><th>Display ideas</th><td><input type="text" class="field" data-field="bookseller-display" placeholder="Themes, seasons, awareness months, local interest"></td></tr>
+    <tr><th>Event fit</th><td><input type="text" class="field" data-field="bookseller-events" placeholder="Author talk, workshop, panel, signing, school visit, book club"></td></tr>
+    <tr><th>Hand-sell line</th><td><input type="text" class="field" data-field="bookseller-handsell" placeholder="One sentence you'd say to a customer browsing the shelf"></td></tr>
+  </table>
+</div>
+
+<div class="credit">
+  Template credit: Asdale Dynamics, LLC — Free Author Media Kit • <a href="https://github.com/asdale-dynamics/free-author-media-kit" style="color:#2563eb;">View on GitHub</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'author-media-kit-fact-sheet';
+const inputs = document.querySelectorAll('input.field, select.field, textarea.field, [contenteditable][data-field]');
+
+function save() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key || !(key in data)) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = data[key];
+    else if (el.tagName === 'SELECT') el.value = data[key];
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = data[key];
+    else el.innerText = data[key];
+  });
+  applyMasterRefs();
+}
+
+function applyMasterRefs() {
+  const master = {};
+  document.querySelectorAll('[data-master-ref]').forEach(el => {
+    const ref = el.dataset.masterRef;
+    const source = document.querySelector(`[data-field="${ref}"]`);
+    if (source && source.value) master[ref] = source.value;
+  });
+  document.querySelectorAll('[data-master-ref]').forEach(el => {
+    const ref = el.dataset.masterRef;
+    if (master[ref]) {
+      if (el.tagName === 'INPUT') el.value = master[ref];
+      else el.innerText = master[ref];
+    }
+  });
+}
+
+function loadFromStorage() { load(); alert('Loaded saved data.'); }
+
+function clearAll() {
+  if (confirm('Clear all fields? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    inputs.forEach(el => {
+      if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = false;
+      else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = '';
+      else el.innerText = '';
+    });
+  }
+}
+
+function downloadMarkdown() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+
+  let md = `---\ntitle: "Book Fact Sheet"\ndescription: "Generated from Free Author Media Kit"\ncategory: "book-fact-sheet"\nversion: "1.0"\n---\n\n# Book Fact Sheet: *${data['book-title'] || ''}*\n\n**Subtitle:** *${data['subtitle'] || ''}*\n**Author:** *${data['author-name'] || ''}*\n**Author Pronouns:** *${data['pronouns'] || ''}*\n\n---\n\n## Quick Reference\n\n| Field | Details |\n|-------|---------|\n`;
+  const qrFields = ['publisher','pub-date','isbn-pb','isbn-hc','isbn-eb','isbn-ab','pages','trim','price-pb','price-hc','price-eb','price-ab','genre','audience','language','series','lccn'];
+  const qrLabels = {'publisher':'Publisher / Imprint','pub-date':'Publication Date','isbn-pb':'ISBN-13 (Paperback)','isbn-hc':'ISBN-13 (Hardcover)','isbn-eb':'ISBN-13 (Ebook)','isbn-ab':'ISBN-13 (Audiobook)','pages':'Page Count','trim':'Trim Size','price-pb':'Price (Paperback)','price-hc':'Price (Hardcover)','price-eb':'Price (Ebook)','price-ab':'Price (Audiobook)','genre':'Genre / BISAC','audience':'Target Audience','language':'Language','series':'Series','lccn':'Library of Congress Control Number'};
+  qrFields.forEach(f => { md += `| ${qrLabels[f]} | ${data[f] || ''} |\n`; });
+
+  md += `\n## Distribution & Availability\n\n**Print Distribution:** ${data['dist-print'] || ''}\n**Ebook Distribution:** ${data['dist-ebook'] || ''}\n**Audiobook Distribution:** ${data['dist-audio'] || ''}\n**Wholesale Discount:** ${data['wholesale'] || ''}\n**Returnable:** ${data['returnable'] || ''}\n\n**Retail Links:**\n`;
+  ['amazon','bookshop','bn','kobo','apple','google','direct','indie'].forEach(k => {
+    const labels = {'amazon':'Amazon','bookshop':'Bookshop.org','bn':'Barnes & Noble','kobo':'Kobo','apple':'Apple Books','google':'Google Play','direct':'Direct from Author','indie':'Local Bookstore Finder'};
+    md += `- ${labels[k]}: ${data['link-'+k] || ''}\n`;
+  });
+  md += `\n**Library Ordering:** ${data['library-ordering'] || ''}\n`;
+
+  md += `\n## Book Description\n\n### Short (≤50 words)\n${data['desc-short'] || ''}\n\n### Medium (150–200 words)\n${data['desc-medium'] || ''}\n\n### Long (300–400 words)\n${data['desc-long'] || ''}\n`;
+
+  md += `\n## Comparative Titles\n\n| Title | Author | Year | Why It's a Comp |\n|-------|--------|------|-----------------|\n`;
+  for(let i=1;i<=5;i++) {
+    md += `| ${data['comp'+i+'-title'] || ''} | ${data['comp'+i+'-author'] || ''} | ${data['comp'+i+'-year'] || ''} | ${data['comp'+i+'-why'] || ''} |\n`;
+  }
+  md += `\n**Positioning Statement:** ${data['positioning'] || ''}\n`;
+
+  md += `\n## Key Selling Points\n`;
+  for(let i=1;i<=7;i++) { md += `${i}. ${data['selling'+i] || ''}\n`; }
+
+  md += `\n## Endorsements & Early Praise\n`;
+  for(let i=1;i<=3;i++) {
+    if (data['blurb'+i]) md += `> ${data['blurb'+i]}\n\n`;
+  }
+
+  md += `\n## Author Information\n`;
+  const authorFields = ['author-name-2','pronouns-2','location','website','media-email','newsletter','social','prev-books','speaking','availability'];
+  const authorLabels = {'author-name-2':'Name','pronouns-2':'Pronouns','location':'Location','website':'Website','media-email':'Media Contact','newsletter':'Newsletter','social':'Social','prev-books':'Previous Books','speaking':'Speaking Topics','availability':'Availability'};
+  authorFields.forEach(f => { md += `**${authorLabels[f]}:** ${data[f] || ''}\n`; });
+
+  md += `\n## Marketing & Publicity Assets\n\n| Asset | Status | Link / Notes |\n|-------|--------|--------------|\n`;
+  for(let i=1;i<=12;i++) {
+    const assetLabels = {
+      1:'High-res cover (300 DPI, JPEG + PNG)',
+      2:'Author headshots (300 DPI, 3+ poses)',
+      3:'Interior sample (Chapter 1 + TOC)',
+      4:'Press release',
+      5:'Author bios (4 lengths)',
+      6:'Media Q&A',
+      7:'Review request email template',
+      8:'Discussion/Book club guide',
+      9:'Social media graphics (IG, Twitter, Bluesky)',
+      10:'Video trailer / author intro (60–90 sec)',
+      11:'NetGalley / Edelweiss listing',
+      12:'Goodreads giveaway'
+    };
+    const status = data['asset'+i+'-status'] || '';
+    const done = data['asset'+i+'-done'] ? '☑' : '☐';
+    md += `| ${done} ${assetLabels[i]} | ${status} | ${data['asset'+i+'-link'] || ''} |\n`;
+  }
+
+  md += `\n## Timeline & Milestones\n\n| Date | Milestone |\n|------|-----------|\n`;
+  for(let i=1;i<=10;i++) {
+    md += `| ${data['milestone'+i+'-date'] || ''} | ${data['milestone'+i+'-desc'] || ''} |\n`;
+  }
+
+  md += `\n## Rights & Subsidiary Information\n`;
+  ['agent','rights-held','rights-sold','audio-rights','film-rights','translation-email'].forEach(f => {
+    const labels = {'agent':'Agent','rights-held':'Rights Held by Author','rights-sold':'Rights Sold','audio-rights':'Audio Rights','film-rights':'Film/TV Rights','translation-email':'Translation Inquiries'};
+    md += `**${labels[f]}:** ${data[f] || ''}\n`;
+  });
+
+  md += `\n## For Booksellers & Librarians\n`;
+  ['bookseller-customer','bookseller-shelving','bookseller-display','bookseller-events','bookseller-handsell'].forEach(f => {
+    const labels = {'bookseller-customer':'Best customer','bookseller-shelving':'Shelving suggestion','bookseller-display':'Display ideas','bookseller-events':'Event fit','bookseller-handsell':'Hand-sell line'};
+    md += `**${labels[f]}:** ${data[f] || ''}\n`;
+  });
+
+  md += `\n---\n\n*Template credit: Asdale Dynamics, LLC — Free Author Media Kit*`;
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'book-fact-sheet.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+inputs.forEach(el => {
+  el.addEventListener('input', () => { clearTimeout(el.saveTimer); el.saveTimer = setTimeout(save, 500); });
+  el.addEventListener('change', () => { save(); applyMasterRefs(); });
+  el.addEventListener('blur', () => { save(); applyMasterRefs(); });
+});
+
+load();
+</script>
+</body>
+</html>

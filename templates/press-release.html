@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press Release Template — Free Author Media Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; background: #fff; }
+  @media print { body { margin: 0; padding: 1.5in 1in; } .no-print { display: none !important; } }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #111; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 3px double #111; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.3rem; font-weight: 600; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+  p { margin: 0.75rem 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote { border-left: 3px solid #2563eb; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; color: #374151; }
+  .contact { text-align: center; font-size: 0.9rem; color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8; }
+  .dateline { font-weight: 600; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.05em; }
+  .field { background: #fef3c7; border: 1px solid #fcd34d; padding: 0.15rem 0.35rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; min-width: 8ch; display: inline-block; }
+  .field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; }
+  .section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+  .book-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .meta-item { background: #f9fafb; padding: 0.75rem; border-radius: 6px; border: 1px solid #e5e7eb; }
+  .meta-label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 0.25rem; }
+  .meta-value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; }
+  .assets-list { list-style: none; padding: 0; margin: 1rem 0; }
+  .assets-list li { padding: 0.5rem 0; border-bottom: 1px solid #f3f4f6; display: flex; gap: 0.75rem; align-items: flex-start; }
+  .assets-list li:last-child { border-bottom: none; }
+  .asset-label { font-weight: 600; min-width: 140px; color: #374151; }
+  .asset-link { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: #2563eb; word-break: break-all; }
+  .topics { counter-reset: topic; list-style: none; padding: 0; margin: 1rem 0; }
+  .topics li { position: relative; padding-left: 2.5rem; margin: 0.75rem 0; }
+  .topics li::before { counter-increment: topic; content: counter(topic); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; background: #2563eb; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+  .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; z-index: 100; margin: -2rem -1.5rem 1.5rem; }
+  @media print { .toolbar { display: none !important; } }
+  button { padding: 0.5rem 1rem; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+  button:hover { background: #f3f4f6; border-color: #9ca3af; }
+  button.primary { background: #2563eb; color: white; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .hint { font-size: 0.75rem; color: #9ca3af; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="downloadMarkdown()">⬇️ Download Markdown</button>
+  <button onclick="loadFromStorage()">📂 Load Saved</button>
+  <button onclick="clearAll()">🗑️ Clear All</button>
+  <span class="hint" style="margin-left:auto; align-self:center;">Tab between fields • Auto-saves to browser</span>
+</div>
+
+<div class="contact no-print">
+  <strong>Contact:</strong> <span class="field" contenteditable data-field="contact-name">YOUR NAME</span> | <span class="field" contenteditable data-field="contact-email">you@example.com</span> | <span class="field" contenteditable data-field="contact-phone">(555) 000-0000</span> | <span class="field" contenteditable data-field="contact-web">yourwebsite.com</span>
+</div>
+
+<h1 contenteditable data-field="headline">YOUR BOOK TITLE + NEWS HOOK IN 10–12 WORDS MAX</h1>
+
+<p style="text-align:center; font-style:italic; color:#4b5563; margin-top:-0.5rem; margin-bottom:1.5rem;"><span class="field" contenteditable data-field="subheadline">One supporting sentence that adds context or stakes (optional)</span></p>
+
+<p class="dateline"><span class="field" contenteditable data-field="city">CITY</span>, <span class="field" contenteditable data-field="state">STATE</span> — <span class="field" contenteditable data-field="date">MONTH DAY, YEAR</span> — <span class="field" contenteditable data-field="lede">First paragraph: 2–3 sentences. Answer who, what, when, where, why. Lead with the news: book launch, award, bestseller status, major review, event, or milestone. Include book title in italics and your name.</span></p>
+
+<p><span class="field" contenteditable data-field="graf2">Second paragraph: 3–4 sentences. Expand on the hook. What makes this book or announcement matter? Include genre, target audience, unique angle, or timely relevance. Mention any notable endorsements, pre-order numbers, early reviews, or media coverage.</span></p>
+
+<p><span class="field" contenteditable data-field="graf3">Third paragraph: 2–3 sentences. Author credibility. Who are you and why this book? Include relevant credentials, previous books, professional background, or personal connection to the topic. Keep it tight—this isn't your full bio.</span></p>
+
+<blockquote>
+  "<span class="field" contenteditable data-field="pullquote">Pull quote: 1–2 sentences from you about why you wrote this book, what readers will gain, or the journey of writing it. Make it sound human, not corporate.</span>" — <strong><span class="field" contenteditable data-field="author-name">Your Name</span></strong>, author of <em><span class="field" contenteditable data-field="book-title">Book Title</span></em>
+</blockquote>
+
+<p><span class="field" contenteditable data-field="graf4">Fourth paragraph: 2–3 sentences. Book details and availability. Title, subtitle, publisher/imprint, publication date, page count, ISBN, formats (hardcover, paperback, ebook, audiobook), price, where to buy (Amazon, Bookshop.org, local indie bookstores, direct). Include pre-order info if applicable.</span></p>
+
+<p><span class="field" contenteditable data-field="graf5">Fifth paragraph: 1–2 sentences. Upcoming events, virtual launch, signings, interviews, podcast appearances, or where media can find review copies/media assets.</span></p>
+
+<div class="section">
+  <h2>About the Author</h2>
+  <p><span class="field" contenteditable data-field="author-bio">3–4 sentences. Your author bio tailored to this book. Focus on credibility for <em>this</em> topic. Mention location, day job if relevant, previous publications, awards, platform (newsletter, podcast, social following), or personal story that connects to the book.</span></p>
+</div>
+
+<div class="section">
+  <h2>About the Book</h2>
+  <p><strong><em><span class="field" contenteditable data-field="book-title-2">Book Title</span></em></strong> (<span class="field" contenteditable data-field="subtitle">Subtitle</span>) by <strong><span class="field" contenteditable data-field="author-name-2">Your Name</span></strong></p>
+
+  <div class="book-meta">
+    <div class="meta-item"><div class="meta-label">Publisher</div><div class="meta-value"><span class="field" contenteditable data-field="publisher">Publisher Name or "Independently Published"</span></div></div>
+    <div class="meta-item"><div class="meta-label">Publication Date</div><div class="meta-value"><span class="field" contenteditable data-field="pub-date">Month Day, Year</span></div></div>
+    <div class="meta-item"><div class="meta-label">ISBN-13</div><div class="meta-value"><span class="field" contenteditable data-field="isbn">978-X-XXXX-XXXX-X</span></div></div>
+    <div class="meta-item"><div class="meta-label">Pages</div><div class="meta-value"><span class="field" contenteditable data-field="pages">XXX</span></div></div>
+    <div class="meta-item"><div class="meta-label">Price</div><div class="meta-value"><span class="field" contenteditable data-field="price">$XX.XX</span></div></div>
+    <div class="meta-item"><div class="meta-label">Formats</div><div class="meta-value"><span class="field" contenteditable data-field="formats">Hardcover / Paperback / Ebook / Audiobook</span></div></div>
+    <div class="meta-item"><div class="meta-label">Genre</div><div class="meta-value"><span class="field" contenteditable data-field="genre">Primary Genre / Subgenre</span></div></div>
+    <div class="meta-item"><div class="meta-label">Target Audience</div><div class="meta-value"><span class="field" contenteditable data-field="audience">e.g., Adult readers of literary sci-fi</span></div></div>
+    <div class="meta-item"><div class="meta-label">Availability</div><div class="meta-value"><span class="field" contenteditable data-field="availability">Amazon, Bookshop.org, Barnes & Noble, Kobo, Apple Books, local bookstores via Ingram, direct at yourwebsite.com</span></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Media Assets</h2>
+  <ul class="assets-list">
+    <li><span class="asset-label">High-res cover:</span><span class="asset-link"><span class="field" contenteditable data-field="asset-cover">https://drive.google.com/.../cover.jpg</span></span></li>
+    <li><span class="asset-label">Author headshots:</span><span class="asset-link"><span class="field" contenteditable data-field="asset-headshots">https://drive.google.com/.../headshots/</span></span></li>
+    <li><span class="asset-label">Interior samples:</span><span class="asset-link"><span class="field" contenteditable data-field="asset-samples">https://drive.google.com/.../samples/</span></span></li>
+    <li><span class="asset-label">Full press kit:</span><span class="asset-link"><span class="field" contenteditable data-field="asset-kit">https://drive.google.com/.../press-kit/</span></span></li>
+    <li><span class="asset-label">Review copy request:</span><span class="asset-link"><span class="field" contenteditable data-field="asset-review">NetGalley / Edelweiss / email</span></span></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Suggested Interview Topics / Angles</h2>
+  <ol class="topics">
+    <li><span class="field" contenteditable data-field="topic1">Topic 1 tied to current events or reader pain point</span></li>
+    <li><span class="field" contenteditable data-field="topic2">Topic 2 tied to your unique expertise or story</span></li>
+    <li><span class="field" contenteditable data-field="topic3">Topic 3 tied to the book's core theme</span></li>
+    <li><span class="field" contenteditable data-field="topic4">Topic 4: writing process, publishing journey, or behind-the-scenes</span></li>
+  </ol>
+</div>
+
+<div class="credit no-print">
+  Template credit: Asdale Dynamics, LLC — Free Author Media Kit • <a href="https://github.com/asdale-dynamics/free-author-media-kit" style="color:#2563eb;">View on GitHub</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'author-media-kit-press-release';
+const fields = document.querySelectorAll('[contenteditable][data-field]');
+
+function save() {
+  const data = {};
+  fields.forEach(el => { data[el.dataset.field] = el.innerText; });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  fields.forEach(el => { if (data[el.dataset.field]) el.innerText = data[el.dataset.field]; });
+}
+
+function loadFromStorage() { load(); alert('Loaded saved data.'); }
+
+function clearAll() {
+  if (confirm('Clear all fields? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    fields.forEach(el => { el.innerText = el.dataset.field.includes('asset') ? '' : ''; });
+    location.reload();
+  }
+}
+
+function downloadMarkdown() {
+  const data = {};
+  fields.forEach(el => { data[el.dataset.field] = el.innerText; });
+  const md = `---\ntitle: "Press Release"\ndescription: "Generated from Free Author Media Kit"\ncategory: "press-release"\nversion: "1.0"\n---\n\n# FOR IMMEDIATE RELEASE\n\n**Contact:** ${data['contact-name']} | ${data['contact-email']} | ${data['contact-phone']} | ${data['contact-web']}\n\n---\n\n# ${data['headline']}\n\n**Sub-headline:** ${data['subheadline']}\n\n**${data['city']}, ${data['state']} — ${data['date']}** — ${data['lede']}\n\n${data['graf2']}\n\n${data['graf3']}\n\n> "${data['pullquote']}" — **${data['author-name']}**, author of *${data['book-title']}*\n\n${data['graf4']}\n\n${data['graf5']}\n\n### About the Author\n\n${data['author-bio']}\n\n### About the Book\n\n**[*${data['book-title-2']}*]** (${data['subtitle']}) by **${data['author-name-2']}**\n**Publisher:** ${data['publisher']} | **Publication Date:** ${data['pub-date']}\n**ISBN-13:** ${data['isbn']} | **Pages:** ${data['pages']} | **Price:** ${data['price']}\n**Formats:** ${data['formats']}\n**Genre:** ${data['genre']} | **Target Audience:** ${data['audience']}\n**Availability:** ${data['availability']}\n\n### Media Assets\n\n- **High-res cover:** ${data['asset-cover']}\n- **Author headshots:** ${data['asset-headshots']}\n- **Interior sample pages:** ${data['asset-samples']}\n- **Press kit:** ${data['asset-kit']}\n- **Review copy request:** ${data['asset-review']}\n\n### Suggested Interview Topics / Angles\n\n1. ${data['topic1']}\n2. ${data['topic2']}\n3. ${data['topic3']}\n4. ${data['topic4']}\n\n---\n\n*Template credit: Asdale Dynamics, LLC — Free Author Media Kit*`;
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'press-release.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+fields.forEach(el => {
+  el.addEventListener('input', () => { clearTimeout(el.saveTimer); el.saveTimer = setTimeout(save, 500); });
+  el.addEventListener('blur', save);
+});
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Request Email Templates — Free Author Media Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; background: #fff; }
+  @media print { body { margin: 0; padding: 0.75in; } .no-print { display: none !important; } }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #111; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; border-bottom: 3px double #111; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 0.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: #374151; }
+  p { margin: 0.75rem 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote { border-left: 3px solid #2563eb; padding: 0.75rem 1rem; margin: 1rem 0; background: #eff6ff; border-radius: 0 6px 6px 0; color: #1e3a5f; }
+  .field { background: #fef3c7; border: 1px solid #fcd34d; padding: 0.1rem 0.3rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; min-width: 6ch; display: inline-block; }
+  .field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; }
+  textarea.field { display: block; width: 100%; min-height: 100px; padding: 0.5rem; font-family: inherit; font-size: 0.95rem; line-height: 1.6; resize: vertical; border: 1px solid #d1d5db; border-radius: 6px; background: #fef3c7; }
+  textarea.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  input.field { padding: 0.35rem 0.5rem; font-family: inherit; font-size: 0.95rem; border: 1px solid #fcd34d; border-radius: 4px; background: #fef3c7; min-width: 120px; }
+  input.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  .email-card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; position: relative; }
+  .email-card::before { content: attr(data-label); position: absolute; top: -0.6rem; left: 1rem; background: #fff; padding: 0 0.5rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border: 1px solid #e5e7eb; border-radius: 4px; }
+  .email-subject { background: #111; color: #fff; padding: 0.75rem 1rem; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.9rem; margin-bottom: 1rem; word-break: break-word; }
+  .section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; z-index: 100; margin: -2rem -1.5rem 1.5rem; }
+  @media print { .toolbar { display: none !important; } }
+  button { padding: 0.5rem 1rem; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+  button:hover { background: #f3f4f6; border-color: #9ca3af; }
+  button.primary { background: #2563eb; color: white; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .hint { font-size: 0.75rem; color: #9ca3af; font-style: italic; }
+  .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+  .checklist { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .checklist h3 { margin-top: 0; color: #166534; }
+  .checklist ul { margin: 0; padding-left: 1.25rem; }
+  .checklist li { margin: 0.5rem 0; color: #166534; }
+  .checklist label { display: block; cursor: pointer; }
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .tip-card { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 1rem; }
+  .tip-card strong { display: block; margin-bottom: 0.25rem; color: #92400e; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; }
+  .master-bar { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+  .master-bar h3 { margin-top: 0; color: #0369a1; }
+  .master-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="downloadMarkdown()">⬇️ Download Markdown</button>
+  <button onclick="loadFromStorage()">📂 Load Saved</button>
+  <button onclick="clearAll()">🗑️ Clear All</button>
+  <span class="hint" style="margin-left:auto; align-self:center;">Tab between fields • Auto-saves • Master fields auto-fill templates</span>
+</div>
+
+<h1>Review Request Email Templates</h1>
+<p style="text-align:center; color:#4b5563; max-width:700px; margin:0 auto 2rem;">Fill master details once, then customize each template. Print or copy-paste into your email client. Track every send.</p>
+
+<!-- Master Fields -->
+<div class="master-bar no-print" data-label="Master Details (fill once, auto-fills templates)">
+  <h3>Master Details</h3>
+  <div class="master-grid">
+    <label>Your Name: <input type="text" class="field" data-master="name" placeholder="Dylan Asdale"></label>
+    <label>Book Title: <input type="text" class="field" data-master="book" placeholder="The Massive AI Manual"></label>
+    <label>Subtitle: <input type="text" class="field" data-master="subtitle" placeholder="A Beginner's Guide to Understanding AI"></label>
+    <label>Publisher: <input type="text" class="field" data-master="publisher" placeholder="Asdale Dynamics"></label>
+    <label>Pub Date: <input type="text" class="field" data-master="pubdate" placeholder="Month Day, Year"></label>
+    <label>Genre: <input type="text" class="field" data-master="genre" placeholder="AI Education / Reference"></label>
+    <label>Comp Title 1: <input type="text" class="field" data-master="comp1" placeholder="Comp Title 1"></label>
+    <label>Comp Title 2: <input type="text" class="field" data-master="comp2" placeholder="Comp Title 2"></label>
+    <label>Differentiator: <input type="text" class="field" data-master="diff" placeholder="e.g., nurse's-eye-view, zero-jargon, workbook exercises"></label>
+    <label>Reader Promise: <input type="text" class="field" data-master="promise" placeholder="What they walk away with"></label>
+    <label>Credibility (1 line): <input type="text" class="field" data-master="cred" placeholder="Former ICU nurse, 12 years critical care"></label>
+    <label>Website: <input type="text" class="field" data-master="website" placeholder="dylanasdale.github.io"></label>
+    <label>Press Kit Link: <input type="text" class="field" data-master="presskit" placeholder="https://drive.google.com/.../press-kit/"></label>
+    <label>NetGalley Link: <input type="text" class="field" data-master="netgalley" placeholder="https://netgalley.com/..."></label>
+    <label>Phone: <input type="text" class="field" data-master="phone" placeholder="(555) 000-0000"></label>
+    <label>Email: <input type="email" class="field" data-master="email" placeholder="media@asdale-dynamics.com"></label>
+  </div>
+</div>
+
+<!-- Template 1: Cold Pitch Reviewers -->
+<div class="email-card" data-label="Template 1: Cold Pitch to Reviewers / Bloggers / Bookstagrammers">
+  <h3>1. Cold Pitch — Reviewers</h3>
+  <div class="email-subject">Subject: Review copy: <span class="field" data-master-ref="book">[Book Title]</span> — <span class="field" data-master-ref="genre">[Genre]</span> for readers of <span class="field" data-master-ref="comp1">[Comp Title 1]</span> & <span class="field" data-master-ref="comp2">[Comp Title 2]</span></div>
+  <div contenteditable data-field="tpl1" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl1-name">[First Name]</span>,
+
+I've been following <span class="field" contenteditable data-field="tpl1-outlet">[Blog/Account Name]</span> for a while — especially your review of <span class="field" contenteditable data-field="tpl1-review">[specific recent review they wrote]</span>. Your note about <span class="field" contenteditable data-field="tpl1-detail">[specific detail they mentioned]</span> resonated because <span class="field" contenteditable data-field="tpl1-connect">[why it connects to your book]</span>.
+
+I'm reaching out because my new book, <span class="field" data-master-ref="book">[Book Title]</span> (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="pubdate">[Pub Date]</span>), might be a good fit for your audience. It's a <span class="field" data-master-ref="genre">[genre]</span> about <span class="field" contenteditable data-field="tpl1-premise">[one-sentence premise]</span>. Think <span class="field" data-master-ref="comp1">[Comp Title 1]</span> meets <span class="field" data-master-ref="comp2">[Comp Title 2]</span>, but with <span class="field" data-master-ref="diff">[your unique differentiator]</span>.
+
+**The quick pitch:**
+- **Format:** <span class="field" contenteditable data-field="tpl1-format">[Paperback / Hardcover / Ebook / Audiobook available]</span>
+- **Length:** <span class="field" contenteditable data-field="tpl1-length">[XXX pages / XX hours audio]</span>
+- **Reader promise:** <span class="field" data-master-ref="promise">[What they walk away with]</span>
+- **Why your readers:** <span class="field" contenteditable data-field="tpl1-whyyours">[Specific connection to their audience's interests]</span>
+
+I'd be happy to send a <span class="field" contenteditable data-field="tpl1-delivery">[physical ARC / NetGalley link / Edelweiss link / ebook file / audiobook code]</span> — whichever you prefer. No pressure at all; I know your TBR is a mountain. But if it sounds like your kind of read, I'd love to get it in your hands.
+
+Thanks for the work you do connecting books with readers.
+
+Best,
+<span class="field" data-master-ref="name">[Your Name]</span>
+Author of *<span class="field" data-master-ref="book">[Book Title]</span>*
+<span class="field" data-master-ref="website">[Website]</span> | <span class="field" contenteditable data-field="tpl1-newsletter">[Newsletter]</span> | <span class="field" contenteditable data-field="tpl1-social">[Social Handle]</span>
+<span class="field" data-master-ref="phone">[Phone]</span>
+<span class="field" data-master-ref="presskit">[Link to press kit / fact sheet / NetGalley]</span>
+  </div>
+</div>
+
+<!-- Template 2: Cold Pitch Podcasts -->
+<div class="email-card" data-label="Template 2: Cold Pitch to Podcast Hosts">
+  <h3>2. Cold Pitch — Podcast Hosts</h3>
+  <div class="email-subject">Subject: Guest pitch: <span class="field" data-master-ref="name">[Your Name]</span> — <span class="field" data-master-ref="book">[Book Title]</span> / <span class="field" contenteditable data-field="tpl2-hook">[Topic Hook for Their Audience]</span></div>
+  <div contenteditable data-field="tpl2" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl2-host">[Host First Name]</span>,
+
+Just finished your episode with <span class="field" contenteditable data-field="tpl2-guest">[recent guest]</span> — the part about <span class="field" contenteditable data-field="tpl2-moment">[specific moment/topic]</span> was <span class="field" contenteditable data-field="tpl2-praise">[insightful / hilarious / exactly what I needed to hear]</span>. It's rare to hear <span class="field" contenteditable data-field="tpl2-style">[specific praise about their style]</span>.
+
+I'm <span class="field" data-master-ref="name">[Your Name]</span>, author of <span class="field" data-master-ref="book">[Book Title]</span> (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="pubdate">[Pub Date]</span>), a <span class="field" data-master-ref="genre">[genre]</span> about <span class="field" contenteditable data-field="tpl2-premise">[one-sentence premise]</span>. My background: <span class="field" data-master-ref="cred">[1-sentence credibility]</span>.
+
+I think I'd be a great guest for <span class="field" contenteditable data-field="tpl2-podcast">[Podcast Name]</span> because <span class="field" contenteditable data-field="tpl2-reasons">[2–3 specific reasons tied to their recent episodes or stated interests]</span>:
+
+1. <span class="field" contenteditable data-field="tpl2-reason1">[Reason 1]</span>
+2. <span class="field" contenteditable data-field="tpl2-reason2">[Reason 2]</span>
+3. <span class="field" contenteditable data-field="tpl2-reason3">[Reason 3]</span>
+
+**Potential talking points:**
+- <span class="field" contenteditable data-field="tpl2-talk1">[Talking point 1: timely, practical, story-driven]</span>
+- <span class="field" contenteditable data-field="tpl2-talk2">[Talking point 2: counterintuitive insight or myth-bust]</span>
+- <span class="field" contenteditable data-field="tpl2-talk3">[Talking point 3: personal story / behind-the-scenes]</span>
+- <span class="field" contenteditable data-field="tpl2-talk4">[Talking point 4: actionable takeaway for listeners]</span>
+
+Happy to share a review copy in advance. Available for recording <span class="field" contenteditable data-field="tpl2-avail">[days/times/timezone]</span> with <span class="field" contenteditable data-field="tpl2-setup">[your setup: decent USB mic / professional setup / can travel to studio]</span>.
+
+Thanks for considering — keep making great episodes.
+
+Best,
+<span class="field" data-master-ref="name">[Your Name]</span>
+<span class="field" data-master-ref="website">[Website]</span> | <span class="field" contenteditable data-field="tpl2-onesheet">[One-sheet link]</span> | <span class="field" data-master-ref="presskit">[Media kit link]</span>
+<span class="field" data-master-ref="phone">[Phone]</span> | <span class="field" data-master-ref="email">[Email]</span>
+  </div>
+</div>
+
+<!-- Template 3: Warm Connection -->
+<div class="email-card" data-label="Template 3: Warm Connection (Mutual Contact / Prior Interaction)">
+  <h3>3. Warm Connection</h3>
+  <div class="email-subject">Subject: Introduction / <span class="field" data-master-ref="book">[Book Title]</span> — thought of you</div>
+  <div contenteditable data-field="tpl3" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl3-name">[First Name]</span>,
+
+<span class="field" contenteditable data-field="tpl3-connection">[Mutual contact] suggested I reach out / We met at [event] / You commented on my post about [topic] — thanks for that.</span>
+
+I'm <span class="field" data-master-ref="name">[Your Name]</span>, author of <span class="field" data-master-ref="book">[Book Title]</span> (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="pubdate">[Pub Date]</span>), a <span class="field" data-master-ref="genre">[genre]</span> about <span class="field" contenteditable data-field="tpl3-premise">[one-sentence premise]</span>. Given your work on <span class="field" contenteditable data-field="tpl3-focus">[their focus area]</span>, I thought you might be interested in a review copy.
+
+**Why it might fit:** <span class="field" contenteditable data-field="tpl3-whyfit">[1–2 sentences connecting their specific interest to your book's angle.]</span>
+
+Happy to send <span class="field" contenteditable data-field="tpl3-formats">[format options]</span> — just let me know what works. No obligation either way.
+
+Hope you're doing well!
+
+Best,
+<span class="field" data-master-ref="name">[Your Name]</span>
+<span class="field" data-master-ref="presskit">[Link to book / press kit]</span>
+  </div>
+</div>
+
+<!-- Template 4: Follow-Up 1 -->
+<div class="email-card" data-label="Template 4: Follow-Up (10–14 Days)">
+  <h3>4. Follow-Up #1 (10–14 Days)</h3>
+  <div class="email-subject">Subject: Re: Review copy: <span class="field" data-master-ref="book">[Book Title]</span> — <span class="field" data-master-ref="genre">[Genre]</span> for readers of <span class="field" data-master-ref="comp1">[Comp 1]</span> & <span class="field" data-master-ref="comp2">[Comp 2]</span></div>
+  <div contenteditable data-field="tpl4" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl4-name">[First Name]</span>,
+
+Floating this to the top of your inbox in case it got buried. Totally get it — review requests pile up.
+
+Just wanted to make sure you saw my note about <span class="field" data-master-ref="book">[Book Title]</span>. If it's not a fit, no worries at all — a quick "pass" is fine. If you're interested, I can get a <span class="field" contenteditable data-field="tpl4-format">[format]</span> to you this week.
+
+Either way, appreciate the work you do.
+
+Best,
+<span class="field" data-master-ref="name">[Your Name]</span>
+  </div>
+</div>
+
+<!-- Template 5: Follow-Up 2 (Final) -->
+<div class="email-card" data-label="Template 5: Second Follow-Up (Final)">
+  <h3>5. Follow-Up #2 — Final (10–14 Days After #1)</h3>
+  <div class="email-subject">Subject: Re: Review copy: <span class="field" data-master-ref="book">[Book Title]</span> — closing the loop</div>
+  <div contenteditable data-field="tpl5" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl5-name">[First Name]</span>,
+
+Last follow-up — I'll assume it's not a fit and won't email again. No hard feelings whatsoever.
+
+If things change down the road, the offer stands. Keep up the great work with <span class="field" contenteditable data-field="tpl5-outlet">[Blog/Podcast/Outlet]</span>.
+
+All the best,
+<span class="field" data-master-ref="name">[Your Name]</span>
+  </div>
+</div>
+
+<!-- Template 6: Fulfillment -->
+<div class="email-card" data-label="Template 6: Review Copy Fulfillment (When They Say Yes)">
+  <h3>6. Fulfillment (When They Say Yes)</h3>
+  <div class="email-subject">Subject: Your review copy: <span class="field" data-master-ref="book">[Book Title]</span> — <span class="field" contenteditable data-field="tpl6-format">[Format]</span> + assets</div>
+  <div contenteditable data-field="tpl6" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl6-name">[First Name]</span>,
+
+Thanks for the yes! Here's everything you need:
+
+**Review Copy:**
+- **<span class="field" contenteditable data-field="tpl6-fmt1">[Format 1]</span>:** <span class="field" contenteditable data-field="tpl6-link1">[Direct download link / NetGalley widget / Edelweiss link / physical mail tracking]</span>
+- **<span class="field" contenteditable data-field="tpl6-fmt2">[Format 2]</span>:** <span class="field" contenteditable data-field="tpl6-link2">[Link if applicable]</span>
+
+**Quick Reference:**
+- **Title:** *<span class="field" data-master-ref="book">[Book Title]</span>* (**<span class="field" data-master-ref="subtitle">[Subtitle]</span>**)
+- **Author:** **<span class="field" data-master-ref="name">[Your Name]</span>**
+- **Publisher:** **<span class="field" data-master-ref="publisher">[Publisher]</span>**
+- **Pub Date:** **<span class="field" data-master-ref="pubdate">[Month Day, Year]</span>**
+- **ISBN-13:** **<span class="field" contenteditable data-field="tpl6-isbn">[XXX-XXXXXXXXX-X]</span>**
+- **Pages:** **<span class="field" contenteditable data-field="tpl6-pages">[XXX]</span>** | **Audio:** **<span class="field" contenteditable data-field="tpl6-audio">[XX hrs]</span>**
+- **Genre:** **<span class="field" data-master-ref="genre">[Primary / Subgenre]</span>**
+- **Price:** **<span class="field" contenteditable data-field="tpl6-price">[$XX.XX]</span>**
+
+**Assets (feel free to use):**
+- High-res cover: <span class="field" contenteditable data-field="tpl6-cover">[Link]</span>
+- Author headshots: <span class="field" contenteditable data-field="tpl6-headshots">[Link]</span>
+- Press kit / fact sheet: <span class="field" data-master-ref="presskit">[Link]</span>
+- Suggested interview topics: <span class="field" contenteditable data-field="tpl6-topics">[Link or bullet list]</span>
+
+**A quick ask:** If you do review it, would you mind letting me know when it's live? I'd love to share it. Also happy to send a signed bookplate / digital thank-you for your readers.
+
+Thank you again — genuinely appreciate you giving it a look.
+
+Warmly,
+<span class="field" data-master-ref="name">[Your Name]</span>
+<span class="field" data-master-ref="phone">[Phone]</span> | <span class="field" data-master-ref="email">[Email]</span> | <span class="field" data-master-ref="website">[Website]</span>
+  </div>
+</div>
+
+<!-- Template 7: Thank You Post-Review -->
+<div class="email-card" data-label="Template 7: Thank You / Post-Review">
+  <h3>7. Thank You (When Review Publishes)</h3>
+  <div class="email-subject">Subject: Thank you / <span class="field" contenteditable data-field="tpl7-reviewtitle">[Review Title]</span> — <span class="field" data-master-ref="book">[Book Title]</span></div>
+  <div contenteditable data-field="tpl7" style="white-space: pre-wrap; font-family: inherit;">
+Hi <span class="field" contenteditable data-field="tpl7-name">[First Name]</span>,
+
+Saw your review of *<span class="field" data-master-ref="book">[Book Title]</span>* — thank you. Truly.
+
+**<span class="field" contenteditable data-field="tpl7-quote">[Specific thing they got right / quote you appreciated]</span>** meant a lot because <span class="field" contenteditable data-field="tpl7-why">[why it matters to you]</span>. It's exactly what I hoped a reader would take away.
+
+I've shared it here: <span class="field" contenteditable data-field="tpl7-shared">[Your social posts / newsletter / website press page]</span>. Happy to send a signed copy / bookplate for your personal shelf or a giveaway.
+
+Thanks again for the time and care you put into it.
+
+With gratitude,
+<span class="field" data-master-ref="name">[Your Name]</span>
+  </div>
+</div>
+
+<!-- Personalization Checklist -->
+<div class="section">
+  <h2>Personalization Checklist (Do Before Every Send)</h2>
+  <div class="checklist no-print">
+    <h3>✅ Before You Hit Send</h3>
+    <ul>
+      <li><label><input type="checkbox" data-field="chk1"> Name spelled correctly (check their bio/about page)</label></li>
+      <li><label><input type="checkbox" data-field="chk2"> Reference 1 specific thing they wrote/said recently (proves you're not a bot)</label></li>
+      <li><label><input type="checkbox" data-field="chk3"> Comp titles are accurate (same genre, recent-ish, not mega-bestsellers unless truly comparable)</label></li>
+      <li><label><input type="checkbox" data-field="chk4"> Format options clear (NetGalley, Edelweiss, ePub, PDF, physical, audio code)</label></li>
+      <li><label><input type="checkbox" data-field="chk5"> Press kit link works (test in incognito)</label></li>
+      <li><label><input type="checkbox" data-field="chk6"> Unsubscribe / opt-out line included if sending bulk (CAN-SPAM / GDPR)</label></li>
+      <li><label><input type="checkbox" data-field="chk7"> Sent from your author email (not a no-reply address)</label></li>
+      <li><label><input type="checkbox" data-field="chk8"> Logged in tracker (date, contact, outlet, status, follow-up date)</label></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Tracking Spreadsheet Guide -->
+<div class="section">
+  <h2>Tracking Spreadsheet Columns</h2>
+  <table>
+    <thead>
+      <tr><th>Date Sent</th><th>Contact Name</th><th>Outlet / Handle</th><th>Email</th><th>Template Used</th><th>Format Offered</th><th>Status</th><th>Follow-Up Due</th><th>Notes / Personalization Used</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><input type="date" class="field" data-field="track1-date"></td><td><input type="text" class="field" data-field="track1-name"></td><td><input type="text" class="field" data-field="track1-outlet"></td><td><input type="email" class="field" data-field="track1-email"></td><td><select class="field" data-field="track1-tpl"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><input type="text" class="field" data-field="track1-fmt"></td><td><select class="field" data-field="track1-status"><option value="">Select</option><option>Sent</option><option>Opened</option><option>Replied</option><option>Pass</option><option>Yes</option><option>Reviewed</option></select></td><td><input type="date" class="field" data-field="track1-followup"></td><td><input type="text" class="field" data-field="track1-notes"></td></tr>
+      <tr><td><input type="date" class="field" data-field="track2-date"></td><td><input type="text" class="field" data-field="track2-name"></td><td><input type="text" class="field" data-field="track2-outlet"></td><td><input type="email" class="field" data-field="track2-email"></td><td><select class="field" data-field="track2-tpl"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><input type="text" class="field" data-field="track2-fmt"></td><td><select class="field" data-field="track2-status"><option value="">Select</option><option>Sent</option><option>Opened</option><option>Replied</option><option>Pass</option><option>Yes</option><option>Reviewed</option></select></td><td><input type="date" class="field" data-field="track2-followup"></td><td><input type="text" class="field" data-field="track2-notes"></td></tr>
+      <tr><td><input type="date" class="field" data-field="track3-date"></td><td><input type="text" class="field" data-field="track3-name"></td><td><input type="text" class="field" data-field="track3-outlet"></td><td><input type="email" class="field" data-field="track3-email"></td><td><select class="field" data-field="track3-tpl"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><input type="text" class="field" data-field="track3-fmt"></td><td><select class="field" data-field="track3-status"><option value="">Select</option><option>Sent</option><option>Opened</option><option>Replied</option><option>Pass</option><option>Yes</option><option>Reviewed</option></select></td><td><input type="date" class="field" data-field="track3-followup"></td><td><input type="text" class="field" data-field="track3-notes"></td></tr>
+      <tr><td><input type="date" class="field" data-field="track4-date"></td><td><input type="text" class="field" data-field="track4-name"></td><td><input type="text" class="field" data-field="track4-outlet"></td><td><input type="email" class="field" data-field="track4-email"></td><td><select class="field" data-field="track4-tpl"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><input type="text" class="field" data-field="track4-fmt"></td><td><select class="field" data-field="track4-status"><option value="">Select</option><option>Sent</option><option>Opened</option><option>Replied</option><option>Pass</option><option>Yes</option><option>Reviewed</option></select></td><td><input type="date" class="field" data-field="track4-followup"></td><td><input type="text" class="field" data-field="track4-notes"></td></tr>
+      <tr><td><input type="date" class="field" data-field="track5-date"></td><td><input type="text" class="field" data-field="track5-name"></td><td><input type="text" class="field" data-field="track5-outlet"></td><td><input type="email" class="field" data-field="track5-email"></td><td><select class="field" data-field="track5-tpl"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></td><td><input type="text" class="field" data-field="track5-fmt"></td><td><select class="field" data-field="track5-status"><option value="">Select</option><option>Sent</option><option>Opened</option><option>Replied</option><option>Pass</option><option>Yes</option><option>Reviewed</option></select></td><td><input type="date" class="field" data-field="track5-followup"></td><td><input type="text" class="field" data-field="track5-notes"></td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Add more rows in your actual spreadsheet. This is just a starter template.</p>
+</div>
+
+<!-- Tips -->
+<div class="section">
+  <h2>Tips for Higher Response Rates</h2>
+  <div class="tip-grid">
+    <div class="tip-card"><strong>1. Small list, high personalization</strong> > big list, generic. 20 well-researched pitches beat 200 copy-pastes.</div>
+    <div class="tip-card"><strong>2. Review their review policy first.</strong> Some only accept physical ARCs 3+ months out. Some only via NetGalley. Respect it.</div>
+    <div class="tip-card"><strong>3. Pitch the *reader benefit*, not your ego.</strong> "Your readers will learn X" > "I wrote a book."</div>
+    <div class="tip-card"><strong>4. Make it stupidly easy to say yes.</strong> One-click NetGalley widget > "email me for a PDF."</div>
+    <div class="tip-card"><strong>5. Follow up once.</strong> Most replies come on the follow-up. Don't be weird about it.</div>
+    <div class="tip-card"><strong>6. Track everything.</strong> You'll learn who covers what, response rates by outlet type, optimal timing.</div>
+    <div class="tip-card"><strong>7. Build relationships year-round.</strong> Comment on their posts. Share their reviews. Be a human, not a pitcher.</div>
+  </div>
+</div>
+
+<div class="credit">
+  Template credit: Asdale Dynamics, LLC — Free Author Media Kit • <a href="https://github.com/asdale-dynamics/free-author-media-kit" style="color:#2563eb;">View on GitHub</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'author-media-kit-review-request';
+const inputs = document.querySelectorAll('input.field, select.field, textarea.field, [contenteditable][data-field]');
+
+function save() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  applyMasterRefs();
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key || !(key in data)) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = data[key];
+    else if (el.tagName === 'SELECT') el.value = data[key];
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = data[key];
+    else el.innerText = data[key];
+  });
+  applyMasterRefs();
+}
+
+function applyMasterRefs() {
+  const master = {};
+  document.querySelectorAll('[data-master]').forEach(el => {
+    if (el.value) master[el.dataset.master] = el.value;
+  });
+  document.querySelectorAll('[data-master-ref]').forEach(el => {
+    const ref = el.dataset.masterRef;
+    if (master[ref]) {
+      if (el.tagName === 'INPUT') el.value = master[ref];
+      else el.innerText = master[ref];
+    }
+  });
+}
+
+function loadFromStorage() { load(); alert('Loaded saved data.'); }
+
+function clearAll() {
+  if (confirm('Clear all fields? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    inputs.forEach(el => {
+      if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = false;
+      else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = '';
+      else el.innerText = '';
+    });
+  }
+}
+
+function downloadMarkdown() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+
+  const master = {};
+  document.querySelectorAll('[data-master]').forEach(el => { if (el.value) master[el.dataset.master] = el.value; });
+
+  let md = `---\ntitle: "Review Request Email Templates"\ndescription: "Generated from Free Author Media Kit"\ncategory: "review-request"\nversion: "1.0"\n---\n\n# Review Request Email Templates\n\n## Master Details\n`;
+  Object.entries(master).forEach(([k,v]) => { md += `- **${k}:** ${v}\n`; });
+
+  const templates = [
+    { key: 'tpl1', label: '1. Cold Pitch — Reviewers', subject: data['tpl1'] ? 'Review copy: ' + master.book + ' — ' + master.genre + ' for readers of ' + master.comp1 + ' & ' + master.comp2 : '' },
+    { key: 'tpl2', label: '2. Cold Pitch — Podcast Hosts', subject: data['tpl2'] ? 'Guest pitch: ' + master.name + ' — ' + master.book + ' / ' + (data['tpl2-hook'] || '') : '' },
+    { key: 'tpl3', label: '3. Warm Connection', subject: data['tpl3'] ? 'Introduction / ' + master.book + ' — thought of you' : '' },
+    { key: 'tpl4', label: '4. Follow-Up #1', subject: data['tpl4'] ? 'Re: Review copy: ' + master.book + ' — ' + master.genre + ' for readers of ' + master.comp1 + ' & ' + master.comp2 : '' },
+    { key: 'tpl5', label: '5. Follow-Up #2 — Final', subject: data['tpl5'] ? 'Re: Review copy: ' + master.book + ' — closing the loop' : '' },
+    { key: 'tpl6', label: '6. Fulfillment', subject: data['tpl6'] ? "Your review copy: " + master.book + ' — ' + (data['tpl6-format'] || '') + ' + assets' : '' },
+    { key: 'tpl7', label: '7. Thank You', subject: data['tpl7'] ? 'Thank you / ' + (data['tpl7-reviewtitle'] || '') + ' — ' + master.book : '' },
+  ];
+
+  templates.forEach(t => {
+    if (data[t.key]) {
+      md += `\n## ${t.label}\n\n**Subject:** ${t.subject}\n\n${data[t.key]}\n`;
+    }
+  });
+
+  md += `\n---\n\n*Template credit: Asdale Dynamics, LLC — Free Author Media Kit*`;
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'review-request.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+inputs.forEach(el => {
+  el.addEventListener('input', () => { clearTimeout(el.saveTimer); el.saveTimer = setTimeout(save, 500); });
+  el.addEventListener('change', save);
+  el.addEventListener('blur', save);
+});
+
+load();
+</script>
+</body>
+</html>

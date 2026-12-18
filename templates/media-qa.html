@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Q&A — Free Author Media Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; background: #fff; }
+  @media print { body { margin: 0; padding: 0.75in; } .no-print { display: none !important; } }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #111; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; border-bottom: 3px double #111; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 0.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: #374151; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: #374151; margin-top: 1rem; margin-bottom: 0.25rem; }
+  p { margin: 0.75rem 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote { border-left: 3px solid #2563eb; padding: 0.75rem 1rem; margin: 1rem 0; background: #eff6ff; border-radius: 0 6px 6px 0; color: #1e3a5f; }
+  .field { background: #fef3c7; border: 1px solid #fcd34d; padding: 0.1rem 0.3rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; min-width: 6ch; display: inline-block; }
+  .field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; }
+  textarea.field { display: block; width: 100%; min-height: 80px; padding: 0.5rem; font-family: inherit; font-size: 0.95rem; line-height: 1.6; resize: vertical; border: 1px solid #d1d5db; border-radius: 6px; background: #fef3c7; }
+  textarea.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  input.field { padding: 0.35rem 0.5rem; font-family: inherit; font-size: 0.95rem; border: 1px solid #fcd34d; border-radius: 4px; background: #fef3c7; min-width: 120px; }
+  input.field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; border-color: #2563eb; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; }
+  td { background: #fff; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .qa-pair { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .qa-question { font-weight: 600; color: #111; margin-bottom: 0.5rem; font-size: 0.95rem; }
+  .qa-answer { color: #374151; }
+  .section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; z-index: 100; margin: -2rem -1.5rem 1.5rem; }
+  @media print { .toolbar { display: none !important; } }
+  button { padding: 0.5rem 1rem; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+  button:hover { background: #f3f4f6; border-color: #9ca3af; }
+  button.primary { background: #2563eb; color: white; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .hint { font-size: 0.75rem; color: #9ca3af; font-style: italic; }
+  .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+  .card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .card h4 { margin-top: 0; font-size: 0.9rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .checklist { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .checklist h3 { margin-top: 0; color: #166534; }
+  .checklist ul { margin: 0; padding-left: 1.25rem; }
+  .checklist li { margin: 0.5rem 0; color: #166534; }
+  .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .tip-card { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 1rem; }
+  .tip-card strong { display: block; margin-bottom: 0.25rem; color: #92400e; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="downloadMarkdown()">⬇️ Download Markdown</button>
+  <button onclick="loadFromStorage()">📂 Load Saved</button>
+  <button onclick="clearAll()">🗑️ Clear All</button>
+  <span class="hint" style="margin-left:auto; align-self:center;">Tab between fields • Auto-saves • Print for every interview</span>
+</div>
+
+<h1>Media Q&A: <span class="field" contenteditable data-field="book-title">Book Title</span></h1>
+<p style="text-align:center; color:#4b5563; margin-top:0;">
+  Author: <strong><span class="field" contenteditable data-field="author-name">Your Name</span></strong> | 
+  Book: <em><span class="field" contenteditable data-field="subtitle">Subtitle</span></em> | 
+  Pub Date: <span class="field" contenteditable data-field="pub-date">Month Day, Year</span> | 
+  Publisher: <span class="field" contenteditable data-field="publisher">Publisher Name</span>
+</p>
+
+<div class="section">
+  <h2>How to Use This Document</h2>
+  <ul>
+    <li><strong>Print this</strong> and keep it handy during every interview (phone, video, in-person).</li>
+    <li><strong>Don't memorize</strong> — know your talking points, then speak naturally.</li>
+    <li><strong>Bridge back</strong> to your key messages if a question veers off-topic.</li>
+    <li><strong>It's okay to say</strong> "That's a great question — let me think about that for a second."</li>
+    <li><strong>Update after each interview</strong> — note what worked, what felt stale, new questions that came up.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Core Messages (Your "North Star" — 3 things you want every audience to remember)</h2>
+  <ol>
+    <li>
+      <div class="qa-pair">
+        <div class="qa-question">Message 1: The problem your book solves</div>
+        <div class="qa-answer" contenteditable data-field="message1"><span class="field" placeholder="Example: AI isn't magic — it's a tool anyone can learn to use with the right guide.">[Your message]</span></div>
+      </div>
+    </li>
+    <li>
+      <div class="qa-pair">
+        <div class="qa-question">Message 2: Your unique credibility/angle</div>
+        <div class="qa-answer" contenteditable data-field="message2"><span class="field" placeholder="Example: As a former ICU nurse, I know how to explain complex things calmly under pressure.">[Your message]</span></div>
+      </div>
+    </li>
+    <li>
+      <div class="qa-pair">
+        <div class="qa-question">Message 3: The reader transformation</div>
+        <div class="qa-answer" contenteditable data-field="message3"><span class="field" placeholder="Example: Readers finish this book confident they can evaluate, choose, and use AI tools without hype.">[Your message]</span></div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>The "Must-Answer" Questions</h2>
+  <p class="hint">Prepare 60–90 second answers for each. Click any answer to edit.</p>
+
+  <h3>About the Book</h3>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What is <em><span class="field" data-field-ref="book-title">[Book Title]</span></em> about — in your words?</div>
+    <div class="qa-answer" contenteditable data-field="q-book-what">[2–3 sentences. Hook → premise → promise. Avoid reading the back cover verbatim.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Why did you write this book? Why now?</div>
+    <div class="qa-answer" contenteditable data-field="q-book-why">[Origin story. Personal frustration, gap you saw, moment of clarity. Make it specific and human.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Who is this book for — and who is it NOT for?</div>
+    <div class="qa-answer" contenteditable data-field="q-book-audience">[Define the ideal reader clearly. Naming who it's not for builds trust.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What makes this book different from other books on <span class="field" data-field-ref="topic">[topic]</span>?</div>
+    <div class="qa-answer" contenteditable data-field="q-book-diff">[Your differentiator: structure, voice, credibility, format, audience, timeliness. Name 1–2 specific comps and contrast.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's the one thing you hope readers take away?</div>
+    <div class="qa-answer" contenteditable data-field="q-book-takeaway">[Your Message 3 above. Keep it to one clear outcome.]</div>
+  </div>
+
+  <h3>About You (The Author)</h3>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Tell us about your background — how did you get here?</div>
+    <div class="qa-answer" contenteditable data-field="q-author-bg">[60-second narrative arc. Pivot point → decision → current work. Connect to the book's subject.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: You were a <span class="field" contenteditable data-field="former-profession">[former profession]</span> — how does that influence your writing?</div>
+    <div class="qa-answer" contenteditable data-field="q-author-influence">[Specific transferable skills. "ICU nursing taught me X, which shows up in this book as Y."]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What surprised you most while writing/researching this book?</div>
+    <div class="qa-answer" contenteditable data-field="q-author-surprise">[One genuine surprise. Shows curiosity and depth.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What was the hardest part of writing this book?</div>
+    <div class="qa-answer" contenteditable data-field="q-author-hard">[Honest but not self-pitying. Shows grit. End with what you learned.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Do you have a writing routine / ritual?</div>
+    <div class="qa-answer" contenteditable data-field="q-author-routine">[Brief, relatable. "I write 500 words before coffee" or "I draft messy, edit clean."]</div>
+  </div>
+
+  <h3>About the Topic / Industry</h3>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's the biggest misconception about <span class="field" data-field-ref="topic">[your topic]</span>?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-misconception">[One clear myth-bust. Back with an example or data point.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Where do you see <span class="field" data-field-ref="topic">[topic/industry]</span> heading in the next 2–3 years?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-future">[One grounded prediction. Avoid hype. "More people will..." not "AI will replace..."]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's your take on <span class="field" contenteditable data-field="hot-topic1">[current controversy / news hook 1]</span>?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-take1">[Have a prepared stance on 2–3 likely hot topics. Nuanced, not inflammatory.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's your take on <span class="field" contenteditable data-field="hot-topic2">[current controversy / news hook 2]</span>?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-take2">[Have a prepared stance on 2–3 likely hot topics. Nuanced, not inflammatory.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What free/affordable tools do you recommend for beginners?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-tools">[List 3 specific tools with one-line why. Shows practicality.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: How can someone get started with <span class="field" data-field-ref="topic">[topic]</span> today, right now?</div>
+    <div class="qa-answer" contenteditable data-field="q-topic-start">[One concrete first step. Low friction, immediate win.]</div>
+  </div>
+
+  <h3>Fun / Human / Curveball Questions</h3>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What are you reading right now?</div>
+    <div class="qa-answer" contenteditable data-field="q-fun-reading">[Have 2–3 current reads ready — mix of genres. Shows you're a reader.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's something you've changed your mind on recently?</div>
+    <div class="qa-answer" contenteditable data-field="q-fun-changed">[Intellectual honesty. One real example. Not a humblebrag.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: If you weren't a writer, what would you be doing?</div>
+    <div class="qa-answer" contenteditable data-field="q-fun-altcareer">[Playful but revealing. Connects to values.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: What's the best writing advice you've received?</div>
+    <div class="qa-answer" contenteditable data-field="q-fun-advice">[One specific piece of advice + who gave it. Credits others.]</div>
+  </div>
+  <div class="qa-pair">
+    <div class="qa-question">Q: Rapid fire: Coffee or tea? Plotter or pantser? Morning or night writer?</div>
+    <div class="qa-answer" contenteditable data-field="q-fun-rapid">[Quick answers. Shows personality.]</div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Questions by Outlet Type (Tailor Your Prep)</h2>
+  <div class="tip-grid">
+    <div class="tip-card"><strong>🎙️ Podcasts</strong> (30–60 min)<br>Focus: Stories, anecdotes, "behind the scenes," actionable takeaways<br>Prep: 3–5 vivid stories (failure, breakthrough, reader moment, research surprise)<br>Bring: Energy, conversational pace, soundbite-ready lines</div>
+    <div class="tip-card"><strong>📺 TV / Video</strong> (3–6 min)<br>Focus: One clear message, visual props (book, demo, prop), punchy answers<br>Prep: 30-second versions of every answer. Practice on camera.<br>Bring: Book copy, clean background, good lighting, professional attire</div>
+    <div class="tip-card"><strong>📰 Print / Digital</strong> (Long-form)<br>Focus: Depth, nuance, quotable lines, data/anecdotes they can weave in<br>Prep: Longer answers OK. Offer to fact-check. Send follow-up links.<br>Bring: High-res assets, data sources, comp titles, timeline</div>
+    <div class="tip-card"><strong>📻 Radio</strong> (10–20 min)<br>Focus: Conversational, clear audio, local angles if local station<br>Prep: Landline/headset ready. Water nearby. Eliminate "um/uh."<br>Bring: Talking points printed large, pronouncer for your name/book</div>
+    <div class="tip-card"><strong>📚 Book Clubs / Libraries</strong><br>Focus: Discussion-starters, process, themes, "what would you ask..."<br>Prep: Discussion guide themes. Stories about specific scenes/chapters.<br>Bring: Signed bookplates, discussion guide handout, swag</div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Bridging Phrases (When You Need to Pivot)</h2>
+  <ul>
+    <li>"That's a great question. What I think is really important here is…"</li>
+    <li>"I'm glad you asked that, because it connects to something I want to highlight…"</li>
+    <li>"The short answer is [yes/no], but the bigger picture is…"</li>
+    <li>"I can't speak to [that specific thing], but what I can tell you is…"</li>
+    <li>"That reminds me of a story from when I was writing…"</li>
+    <li>"What readers tell me most often is…"</li>
+    <li>"The way I think about it is…"</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Your "Cheat Sheet" (Fill In Before Every Interview)</h2>
+  <table>
+    <thead>
+      <tr><th>Interview</th><th>Outlet</th><th>Host/Reporter</th><th>Date/Time</th><th>Format</th><th>Key Angle They Want</th><th>3 Points I Must Hit</th><th>Props/Links to Send After</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><input type="text" class="field" data-field="int1-outlet" placeholder="Outlet"></td><td><input type="text" class="field" data-field="int1-host" placeholder="Name"></td><td><input type="text" class="field" data-field="int1-date" placeholder="Date"></td><td><select class="field" data-field="int1-format"><option value="">Select</option><option>Podcast</option><option>TV/Video</option><option>Print</option><option>Radio</option><option>Book Club</option></select></td><td><input type="text" class="field" data-field="int1-angle" placeholder="Their hook"></td><td><textarea class="field" data-field="int1-points" rows="3" placeholder="1. Point\n2. Point\n3. Point"></textarea></td><td><input type="text" class="field" data-field="int1-assets" placeholder="Assets"></td></tr>
+      <tr><td>2</td><td><input type="text" class="field" data-field="int2-outlet" placeholder="Outlet"></td><td><input type="text" class="field" data-field="int2-host" placeholder="Name"></td><td><input type="text" class="field" data-field="int2-date" placeholder="Date"></td><td><select class="field" data-field="int2-format"><option value="">Select</option><option>Podcast</option><option>TV/Video</option><option>Print</option><option>Radio</option><option>Book Club</option></select></td><td><input type="text" class="field" data-field="int2-angle" placeholder="Their hook"></td><td><textarea class="field" data-field="int2-points" rows="3" placeholder="1. Point\n2. Point\n3. Point"></textarea></td><td><input type="text" class="field" data-field="int2-assets" placeholder="Assets"></td></tr>
+      <tr><td>3</td><td><input type="text" class="field" data-field="int3-outlet" placeholder="Outlet"></td><td><input type="text" class="field" data-field="int3-host" placeholder="Name"></td><td><input type="text" class="field" data-field="int3-date" placeholder="Date"></td><td><select class="field" data-field="int3-format"><option value="">Select</option><option>Podcast</option><option>TV/Video</option><option>Print</option><option>Radio</option><option>Book Club</option></select></td><td><input type="text" class="field" data-field="int3-angle" placeholder="Their hook"></td><td><textarea class="field" data-field="int3-points" rows="3" placeholder="1. Point\n2. Point\n3. Point"></textarea></td><td><input type="text" class="field" data-field="int3-assets" placeholder="Assets"></td></tr>
+      <tr><td>4</td><td><input type="text" class="field" data-field="int4-outlet" placeholder="Outlet"></td><td><input type="text" class="field" data-field="int4-host" placeholder="Name"></td><td><input type="text" class="field" data-field="int4-date" placeholder="Date"></td><td><select class="field" data-field="int4-format"><option value="">Select</option><option>Podcast</option><option>TV/Video</option><option>Print</option><option>Radio</option><option>Book Club</option></select></td><td><input type="text" class="field" data-field="int4-angle" placeholder="Their hook"></td><td><textarea class="field" data-field="int4-points" rows="3" placeholder="1. Point\n2. Point\n3. Point"></textarea></td><td><input type="text" class="field" data-field="int4-assets" placeholder="Assets"></td></tr>
+      <tr><td>5</td><td><input type="text" class="field" data-field="int5-outlet" placeholder="Outlet"></td><td><input type="text" class="field" data-field="int5-host" placeholder="Name"></td><td><input type="text" class="field" data-field="int5-date" placeholder="Date"></td><td><select class="field" data-field="int5-format"><option value="">Select</option><option>Podcast</option><option>TV/Video</option><option>Print</option><option>Radio</option><option>Book Club</option></select></td><td><input type="text" class="field" data-field="int5-angle" placeholder="Their hook"></td><td><textarea class="field" data-field="int5-points" rows="3" placeholder="1. Point\n2. Point\n3. Point"></textarea></td><td><input type="text" class="field" data-field="int5-assets" placeholder="Assets"></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Post-Interview Checklist</h2>
+  <div class="checklist no-print">
+    <h3>✅ After Every Interview</h3>
+    <ul>
+      <li><label><input type="checkbox" data-field="post1"> Thank the host/reporter (email or DM within 24 hrs)</label></li>
+      <li><label><input type="checkbox" data-field="post2"> Send promised assets (headshots, links, review copy info)</label></li>
+      <li><label><input type="checkbox" data-field="post3"> Note what questions were asked — add to this doc</label></li>
+      <li><label><input type="checkbox" data-field="post4"> Note what answers felt strong / weak — refine</label></li>
+      <li><label><input type="checkbox" data-field="post5"> Share the episode/article when live (tag them, thank again)</label></li>
+      <li><label><input type="checkbox" data-field="post6"> Ask for a testimonial/blurb if it went well</label></li>
+      <li><label><input type="checkbox" data-field="post7"> Log in your publicity tracker (date, outlet, link, reach)</label></li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Media Training Quick Tips</h2>
+  <div class="tip-grid">
+    <div class="tip-card"><strong>1. Slow down.</strong> You talk faster when nervous. Pause after key points.</div>
+    <div class="tip-card"><strong>2. Land the plane.</strong> End answers decisively. Don't trail off.</div>
+    <div class="tip-card"><strong>3. No jargon.</strong> If you must use a technical term, define it in the same breath.</div>
+    <div class="tip-card"><strong>4. Eye contact (camera for video).</strong> Not the screen — the lens.</div>
+    <div class="tip-card"><strong>5. Hydrate.</strong> Dry mouth = mouth clicks = bad audio.</div>
+    <div class="tip-card"><strong>6. Stand up</strong> for phone/radio — opens your diaphragm, adds energy.</div>
+    <div class="tip-card"><strong>7. Smile</strong> — it comes through in your voice.</div>
+    <div class="tip-card"><strong>8. Assume everything is on the record.</strong> Even "off the record" chatter.</div>
+    <div class="tip-card"><strong>9. You don't have to answer everything.</strong> "I'd rather not speak to that" is a complete sentence.</div>
+    <div class="tip-card"><strong>10. Have fun.</strong> Enthusiasm is contagious.</div>
+  </div>
+</div>
+
+<div class="credit">
+  Template credit: Asdale Dynamics, LLC — Free Author Media Kit • <a href="https://github.com/asdale-dynamics/free-author-media-kit" style="color:#2563eb;">View on GitHub</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'author-media-kit-media-qa';
+const inputs = document.querySelectorAll('input.field, select.field, textarea.field, [contenteditable][data-field]');
+
+function save() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  applyFieldRefs();
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key || !(key in data)) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = data[key];
+    else if (el.tagName === 'SELECT') el.value = data[key];
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = data[key];
+    else el.innerText = data[key];
+  });
+  applyFieldRefs();
+}
+
+function applyFieldRefs() {
+  const refs = {};
+  document.querySelectorAll('[data-field-ref]').forEach(el => {
+    const ref = el.dataset.fieldRef;
+    const source = document.querySelector(`[data-field="${ref}"]`);
+    if (source) {
+      refs[ref] = source.tagName === 'INPUT' ? source.value : source.innerText;
+    }
+  });
+  document.querySelectorAll('[data-field-ref]').forEach(el => {
+    const ref = el.dataset.fieldRef;
+    if (refs[ref]) {
+      if (el.tagName === 'INPUT') el.value = refs[ref];
+      else if (el.tagName === 'SELECT') { /* skip */ }
+      else el.innerText = refs[ref];
+    }
+  });
+}
+
+function loadFromStorage() { load(); alert('Loaded saved data.'); }
+
+function clearAll() {
+  if (confirm('Clear all fields? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    inputs.forEach(el => {
+      if (el.tagName === 'INPUT' && el.type === 'checkbox') el.checked = false;
+      else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') el.value = '';
+      else el.innerText = '';
+    });
+  }
+}
+
+function downloadMarkdown() {
+  const data = {};
+  inputs.forEach(el => {
+    const key = el.dataset.field;
+    if (!key) return;
+    if (el.tagName === 'INPUT' && el.type === 'checkbox') data[key] = el.checked;
+    else if (el.tagName === 'SELECT') data[key] = el.value;
+    else if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') data[key] = el.value;
+    else data[key] = el.innerText;
+  });
+
+  let md = `---\ntitle: "Media Q&A"\ndescription: "Generated from Free Author Media Kit"\ncategory: "media-qa"\nversion: "1.0"\n---\n\n# Media Q&A: *${data['book-title'] || ''}*\n\n**Author:** *${data['author-name'] or ''}*\n**Book:** *${data['book-title'] or ''} (${data['subtitle'] or ''})*\n**Publication Date:** *${data['pub-date'] or ''}*\n**Publisher:** *${data['publisher'] or ''}*\n\n---\n\n## Core Messages\n\n1. **Message 1:** ${data['message1'] or ''}\n2. **Message 2:** ${data['message2'] or ''}\n3. **Message 3:** ${data['message3'] or ''}\n\n## Must-Answer Questions\n\n### About the Book\n\n**Q: What is *${data['book-title'] or ''}* about — in your words?**\nA: ${data['q-book-what'] or ''}\n\n**Q: Why did you write this book? Why now?**\nA: ${data['q-book-why'] or ''}\n\n**Q: Who is this book for — and who is it NOT for?**\nA: ${data['q-book-audience'] or ''}\n\n**Q: What makes this book different from other books on ${data['topic'] or ''}?**\nA: ${data['q-book-diff'] or ''}\n\n**Q: What's the one thing you hope readers take away?**\nA: ${data['q-book-takeaway'] or ''}\n\n### About You\n\n**Q: Tell us about your background — how did you get here?**\nA: ${data['q-author-bg'] or ''}\n\n**Q: You were a ${data['former-profession'] or ''} — how does that influence your writing?**\nA: ${data['q-author-influence'] or ''}\n\n**Q: What surprised you most while writing/researching this book?**\nA: ${data['q-author-surprise'] or ''}\n\n**Q: What was the hardest part of writing this book?**\nA: ${data['q-author-hard'] or ''}\n\n**Q: Do you have a writing routine / ritual?**\nA: ${data['q-author-routine'] or ''}\n\n### About the Topic\n\n**Q: What's the biggest misconception about ${data['topic'] or ''}?**\nA: ${data['q-topic-misconception'] or ''}\n\n**Q: Where do you see ${data['topic'] or ''} heading in the next 2–3 years?**\nA: ${data['q-topic-future'] or ''}\n\n**Q: What's your take on ${data['hot-topic1'] or ''}?**\nA: ${data['q-topic-take1'] or ''}\n\n**Q: What's your take on ${data['hot-topic2'] or ''}?**\nA: ${data['q-topic-take2'] or ''}\n\n**Q: What free/affordable tools do you recommend for beginners?**\nA: ${data['q-topic-tools'] or ''}\n\n**Q: How can someone get started with ${data['topic'] or ''} today, right now?**\nA: ${data['q-topic-start'] or ''}\n\n### Fun / Curveball\n\n**Q: What are you reading right now?**\nA: ${data['q-fun-reading'] or ''}\n\n**Q: What's something you've changed your mind on recently?**\nA: ${data['q-fun-changed'] or ''}\n\n**Q: If you weren't a writer, what would you be doing?**\nA: ${data['q-fun-altcareer'] or ''}\n\n**Q: What's the best writing advice you've received?**\nA: ${data['q-fun-advice'] or ''}\n\n**Q: Rapid fire: Coffee or tea? Plotter or pantser? Morning or night writer?**\nA: ${data['q-fun-rapid'] or ''}\n\n## Interview Cheat Sheet\n\n| Interview | Outlet | Host | Date | Format | Key Angle | 3 Points | Assets |\n|-----------|--------|------|------|--------|-----------|----------|--------|\n`;
+  for(let i=1;i<=5;i++) {
+    md += `| ${i} | ${data['int'+i+'-outlet'] || ''} | ${data['int'+i+'-host'] || ''} | ${data['int'+i+'-date'] || ''} | ${data['int'+i+'-format'] || ''} | ${data['int'+i+'-angle'] || ''} | ${(data['int'+i+'-points'] || '').replace(/\n/g, '<br>')} | ${data['int'+i+'-assets'] || ''} |\n`;
+  }
+
+  md += `\n## Post-Interview Checklist\n`;
+  for(let i=1;i<=7;i++) {
+    md += `- [${data['post'+i] ? 'x' : ' '}] Item ${i}\n`;
+  }
+
+  md += `\n---\n\n*Template credit: Asdale Dynamics, LLC — Free Author Media Kit*`;
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'media-qa.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+inputs.forEach(el => {
+  el.addEventListener('input', () => { clearTimeout(el.saveTimer); el.saveTimer = setTimeout(save, 500); });
+  el.addEventListener('change', save);
+  el.addEventListener('blur', save);
+});
+
+load();
+</script>
+</body>
+</html>

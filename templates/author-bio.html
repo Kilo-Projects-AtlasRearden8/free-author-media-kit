@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Author Bio Templates — Free Author Media Kit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; color: #1a1a1a; background: #fff; }
+  @media print { body { margin: 0; padding: 1in; } .no-print { display: none !important; } .bio-card { break-inside: avoid; page-break-inside: avoid; } }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #111; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; border-bottom: 3px double #111; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 0.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: #374151; }
+  p { margin: 0.75rem 0; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  blockquote { border-left: 3px solid #2563eb; padding: 0.75rem 1rem; margin: 1rem 0; background: #eff6ff; border-radius: 0 6px 6px 0; font-style: italic; color: #1e3a5f; }
+  .field { background: #fef3c7; border: 1px solid #fcd34d; padding: 0.1rem 0.3rem; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; min-width: 6ch; display: inline-block; }
+  .field:focus { outline: 2px solid #2563eb; outline-offset: 1px; background: #fffbeb; }
+  .bio-card { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; position: relative; }
+  .bio-card::before { content: attr(data-label); position: absolute; top: -0.6rem; left: 1rem; background: #fff; padding: 0 0.5rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border: 1px solid #e5e7eb; border-radius: 4px; }
+  .word-count { font-size: 0.75rem; color: #9ca3af; float: right; font-family: ui-monospace, monospace; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; z-index: 100; margin: -2rem -1.5rem 1.5rem; }
+  @media print { .toolbar { display: none !important; } }
+  button { padding: 0.5rem 1rem; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.15s; }
+  button:hover { background: #f3f4f6; border-color: #9ca3af; }
+  button.primary { background: #2563eb; color: white; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .hint { font-size: 0.75rem; color: #9ca3af; font-style: italic; }
+  .variant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .checklist { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .checklist h3 { margin-top: 0; color: #166534; }
+  .checklist ul { margin: 0; padding-left: 1.25rem; }
+  .checklist li { margin: 0.5rem 0; color: #166534; }
+  .credit { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #9ca3af; text-align: center; }
+  textarea.field { display: block; width: 100%; min-height: 80px; padding: 0.5rem; font-family: inherit; font-size: 0.95rem; line-height: 1.6; resize: vertical; }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="downloadAll()">⬇️ Download All (Markdown)</button>
+  <button onclick="loadFromStorage()">📂 Load Saved</button>
+  <button onclick="clearAll()">🗑️ Clear All</button>
+  <span class="hint" style="margin-left:auto; align-self:center;">Tab between fields • Auto-saves to browser • Word counts update live</span>
+</div>
+
+<h1>Author Bio Templates</h1>
+<p style="text-align:center; color:#4b5563; max-width:700px; margin:0 auto 2rem;">Fill in your master details once, then copy the version you need. Each card shows a live word count. Print or download Markdown when done.</p>
+
+<!-- Master Fields -->
+<div class="bio-card no-print" data-label="Master Details (fill once, auto-fills templates)">
+  <h3>Master Details <span class="word-count" id="wc-master">0 words</span></h3>
+  <div style="display:grid; gap:0.75rem; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
+    <label>Full Name: <input type="text" class="field" data-master="name" placeholder="Dylan Asdale"></label>
+    <label>Book Title: <input type="text" class="field" data-master="book" placeholder="The Massive AI Manual"></label>
+    <label>Genre: <input type="text" class="field" data-master="genre" placeholder="AI Education / Reference"></label>
+    <label>Publisher: <input type="text" class="field" data-master="publisher" placeholder="Asdale Dynamics"></label>
+    <label>Year: <input type="text" class="field" data-master="year" placeholder="2026"></label>
+    <label>ISBN: <input type="text" class="field" data-master="isbn" placeholder="978-X-XXXX-XXXX-X"></label>
+    <label>Primary Credential: <input type="text" class="field" data-master="credential" placeholder="Former ICU nurse, 12 years critical care"></label>
+    <label>Previous Book/Award: <input type="text" class="field" data-master="prev" placeholder="(optional)"></label>
+    <label>Current Role/Platform: <input type="text" class="field" data-master="role" placeholder="Founder, Asdale Dynamics; AI Like a Friend newsletter"></label>
+    <label>Location: <input type="text" class="field" data-master="location" placeholder="Indiana"></label>
+    <label>Personal Hook: <input type="text" class="field" data-master="hook" placeholder="Chess player, D&D DM, two cats"></label>
+    <label>Website: <input type="text" class="field" data-master="website" placeholder="dylanasdale.github.io"></label>
+    <label>Newsletter: <input type="text" class="field" data-master="newsletter" placeholder="buttdown.email/ai-like-a-friend"></label>
+    <label>Social Handle: <input type="text" class="field" data-master="social" placeholder="@dylanasdale.bsky.social"></label>
+    <label>Email (media): <input type="text" class="field" data-master="email" placeholder="media@asdale-dynamics.com"></label>
+  </div>
+</div>
+
+<!-- Micro Bio -->
+<div class="bio-card" data-label="Micro Bio (≤50 words) — Social bios, contributor lines">
+  <h3>1. Micro Bio <span class="word-count" id="wc-micro">0 words</span></h3>
+  <blockquote contenteditable data-field="micro" data-template="micro">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="genre">[Genre]</span>, <span class="field" data-master-ref="year">[Year]</span>). <span class="field" data-master-ref="credential">[One credential]</span>. <span class="field" data-master-ref="hook">[One personal hook]</span>. <span class="field" data-master-ref="website">[Website/social]</span>.
+  </blockquote>
+  <p class="no-print" style="font-size:0.85rem; color:#6b7280;">Click to edit. Master fields (above) auto-fill on load.</p>
+</div>
+
+<!-- Short Bio -->
+<div class="bio-card" data-label="Short Bio (75–100 words) — Bylines, podcast intros, book jackets">
+  <h3>2. Short Bio <span class="word-count" id="wc-short">0 words</span></h3>
+  <blockquote contenteditable data-field="short" data-template="short">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), a <span class="field" data-master-ref="genre">[genre]</span> book about <span class="field" contenteditable data-field="short-premise">[one-sentence premise]</span>. <span class="field" data-master-ref="credential">[Credibility sentence]</span>. <span class="field" contenteditable data-field="short-prev">[Previous book/award/platform if relevant]</span>. <span class="field" data-master-ref="role">[Current role/identity]</span>. <span class="field" data-master-ref="hook">[Location/personal]</span>.
+  </blockquote>
+  <p class="no-print" style="font-size:0.85rem; color:#6b7280;">Click to edit.</p>
+</div>
+
+<!-- Medium Bio -->
+<div class="bio-card" data-label="Medium Bio (150–200 words) — Press kits, speaking, 'About' pages">
+  <h3>3. Medium Bio <span class="word-count" id="wc-medium">0 words</span></h3>
+  <div contenteditable data-field="medium" data-template="medium" style="white-space: pre-wrap;">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), <span class="field" contenteditable data-field="medium-hook">[one-sentence hook describing the book's promise or premise]</span>. <span class="field" contenteditable data-field="medium-cred">[2–3 sentences on credibility: professional background, lived experience, research, or journey that led to this book. Be specific.]</span>
+
+<span class="field" contenteditable data-field="medium-prev">[Previous work paragraph if applicable: "Their previous books include *Title One* ([Year]), which [accolade], and *Title Two* ([Year]), [accolade]." Or: "Their writing has appeared in [Outlet], [Outlet], and [Outlet]."]</span>
+
+<span class="field" contenteditable data-field="medium-platform">[Current platform paragraph: "They publish the [newsletter name] newsletter ([frequency], [subscriber count] readers) and host the [podcast name] podcast. They've been featured in [media outlets] and spoken at [events/conferences]."]</span>
+
+<span class="field" contenteditable data-field="medium-personal">[Personal/location: "Originally from [Place], they now live in <span class="field" data-master-ref="location">[City, State]</span> with [family/pets]. When not writing, they [hobby]."]</span>
+  </div>
+  <p class="no-print" style="font-size:0.85rem; color:#6b7280;">Click to edit. Press Enter for new paragraphs.</p>
+</div>
+
+<!-- Long Bio -->
+<div class="bio-card" data-label="Long Bio (250–350 words) — Website, book proposals, speaker sheets">
+  <h3>4. Long Bio <span class="word-count" id="wc-long">0 words</span></h3>
+  <div contenteditable data-field="long" data-template="long" style="white-space: pre-wrap;">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), <span class="field" contenteditable data-field="long-hook">[one-sentence hook]</span>. <span class="field" contenteditable data-field="long-origin">[2–3 sentences on the book's origin story or mission—why *this* book, why *now*, why *you*]</span>
+
+<span class="field" contenteditable data-field="long-bg">[Background paragraph: 3–5 sentences. Professional history, education, certifications, pivotal experiences. Connect the dots to the book's subject.]</span>
+
+<span class="field" contenteditable data-field="long-prev">[Previous publications paragraph: List 2–4 books with years and one-line accolades each. Or list major outlets, columns, anthologies.]</span>
+
+<span class="field" contenteditable data-field="long-platform">[Platform/recognition paragraph: Newsletter stats, podcast downloads, speaking engagements, awards, fellowships, notable media features, community leadership.]</span>
+
+<span class="field" contenteditable data-field="long-mission">[Mission/philosophy paragraph: 2–3 sentences on your teaching style, values, or what readers get from your work.]</span>
+
+<span class="field" contenteditable data-field="long-personal">[Personal paragraph: Location, family, hobbies, non-writing passions. Makes you human and memorable.]</span>
+
+**Connect:** <span class="field" data-master-ref="website">[Website]</span> | <span class="field" data-master-ref="newsletter">[Newsletter signup link]</span> | <span class="field" data-master-ref="social">[Social]</span> | <span class="field" data-master-ref="email">[Email for speaking/media]</span>
+  </div>
+  <p class="no-print" style="font-size:0.85rem; color:#6b7280;">Click to edit. Press Enter for new paragraphs.</p>
+</div>
+
+<!-- Audience Variants -->
+<h2>Audience-Specific Variants</h2>
+<p style="color:#4b5563; margin-bottom:1rem;">Tailored versions for specific outlets. Fill independently or adapt from master.</p>
+
+<div class="variant-grid">
+  <div class="bio-card" data-label="Tech/AI Audiences">
+    <h3>Tech / AI Audiences</h3>
+    <blockquote contenteditable data-field="variant-tech">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>*, a <span class="field" contenteditable data-field="tech-level">[technical level]</span> guide to <span class="field" contenteditable data-field="tech-topic">[specific topic: LLMs, RAG, agents, local AI, prompting]</span>. <span class="field" contenteditable data-field="tech-cred">[Technical credentials: "ML engineer at [Co]," "Contributor to [OSS project]"]</span>. <span class="field" contenteditable data-field="tech-platform">[Platform: "Writes the [newsletter] on [subtopic]; speaks at [conferences]."]</span>. Lives in <span class="field" data-master-ref="location">[Location]</span>.
+    </blockquote>
+  </div>
+
+  <div class="bio-card" data-label="General/Trade Media">
+    <h3>General / Trade Media</h3>
+    <blockquote contenteditable data-field="variant-general">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), a <span class="field" contenteditable data-field="gen-desc">[plain-English description of what the book helps readers do]</span>. <span class="field" contenteditable data-field="gen-cred">[Relatable credential: "Former [profession]," "Parent of [X]," "Self-taught [skill]"]</span>. <span class="field" contenteditable data-field="gen-hook">[Human hook]</span>. Lives in <span class="field" data-master-ref="location">[City, State]</span>.
+    </blockquote>
+  </div>
+
+  <div class="bio-card" data-label="Literary/Book Media">
+    <h3>Literary / Book Media</h3>
+    <blockquote contenteditable data-field="variant-literary">
+**<span class="field" data-master-ref="name">[Your Name]</span>** is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), a <span class="field" contenteditable data-field="lit-genre">[genre]</span> exploring <span class="field" contenteditable data-field="lit-theme">[theme]</span>. <span class="field" contenteditable data-field="lit-cred">[Literary credentials: MFA, residencies, awards, publications in literary journals]</span>. <span class="field" contenteditable data-field="lit-craft">[Craft note: "Obsessed with [structural element: voice, structure, research process]."]</span>. Lives in <span class="field" data-master-ref="location">[Location]</span>.
+    </blockquote>
+  </div>
+
+  <div class="bio-card" data-label="Healthcare/Education Audiences">
+    <h3>Healthcare / Education</h3>
+    <blockquote contenteditable data-field="variant-health">
+**<span class="field" data-master-ref="name">[Your Name]</span>, <span class="field" contenteditable data-field="health-creds">[Credentials: RN, BSN, M.Ed., etc.]</span>, is the author of *<span class="field" data-master-ref="book">[Book Title]</span>* (<span class="field" data-master-ref="publisher">[Publisher]</span>, <span class="field" data-master-ref="year">[Year]</span>), a resource for <span class="field" contenteditable data-field="health-audience">[target audience: nurses, patients, educators, caregivers]</span> on <span class="field" contenteditable data-field="health-topic">[topic]</span>. <span class="field" contenteditable data-field="health-exp">[Clinical/teaching experience: "X years in [specialty/setting]"]</span>. <span class="field" contenteditable data-field="health-mission">[Mission: "Committed to [accessible health info / clinician wellbeing / patient advocacy]."]</span>. Based in <span class="field" data-master-ref="location">[City, State]</span>.
+    </blockquote>
+  </div>
+</div>
+
+<!-- Checklist -->
+<div class="checklist no-print">
+  <h3>✅ Quick-Customization Checklist</h3>
+  <ul>
+    <li>Replace <strong>every</strong> <code>[BRACKET]</code> — none should remain in final copy</li>
+    <li>Verify word count fits target length (shown live above each card)</li>
+    <li>Read aloud — does it sound like <em>you</em>?</li>
+    <li>Check: book title italicized, publisher + year included</li>
+    <li>One credible, specific detail (not "passionate about")</li>
+    <li>One human detail (not "enjoys reading")</li>
+    <li>Links/handles current and clickable</li>
+    <li>Save each version as <code>bio-micro.md</code>, <code>bio-short.md</code>, etc. in your press kit folder</li>
+  </ul>
+</div>
+
+<div class="credit">
+  Template credit: Asdale Dynamics, LLC — Free Author Media Kit • <a href="https://github.com/asdale-dynamics/free-author-media-kit" style="color:#2563eb;">View on GitHub</a>
+</div>
+
+<script>
+const STORAGE_KEY = 'author-media-kit-bios';
+const masterFields = document.querySelectorAll('[data-master]');
+const editableFields = document.querySelectorAll('[contenteditable][data-field]');
+const wordCountEls = {
+  micro: document.getElementById('wc-micro'),
+  short: document.getElementById('wc-short'),
+  medium: document.getElementById('wc-medium'),
+  long: document.getElementById('wc-long'),
+  master: document.getElementById('wc-master')
+};
+
+function countWords(text) {
+  return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+
+function updateWordCounts() {
+  const getText = (sel) => document.querySelector(sel)?.innerText || '';
+  wordCountEls.micro.textContent = countWords(getText('[data-field="micro"]')) + ' words';
+  wordCountEls.short.textContent = countWords(getText('[data-field="short"]')) + ' words';
+  wordCountEls.medium.textContent = countWords(getText('[data-field="medium"]')) + ' words';
+  wordCountEls.long.textContent = countWords(getText('[data-field="long"]')) + ' words';
+  let masterText = '';
+  masterFields.forEach(f => { masterText += (f.value || '') + ' '; });
+  wordCountEls.master.textContent = countWords(masterText) + ' words';
+}
+
+function save() {
+  const data = { master: {}, fields: {} };
+  masterFields.forEach(el => { data.master[el.dataset.master] = el.value; });
+  editableFields.forEach(el => { data.fields[el.dataset.field] = el.innerHTML; });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function load() {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (data.master) {
+    masterFields.forEach(el => { if (data.master[el.dataset.master]) el.value = data.master[el.dataset.master]; });
+    applyMasterRefs();
+  }
+  if (data.fields) {
+    editableFields.forEach(el => { if (data.fields[el.dataset.field]) el.innerHTML = data.fields[el.dataset.field]; });
+  }
+  updateWordCounts();
+}
+
+function applyMasterRefs() {
+  const masterValues = {};
+  masterFields.forEach(el => { masterValues[el.dataset.master] = el.value; });
+  document.querySelectorAll('[data-master-ref]').forEach(el => {
+    const ref = el.dataset.masterRef;
+    if (masterValues[ref]) {
+      if (el.tagName === 'INPUT') el.value = masterValues[ref];
+      else el.innerText = masterValues[ref];
+    }
+  });
+}
+
+function loadFromStorage() { load(); alert('Loaded saved data.'); }
+
+function clearAll() {
+  if (confirm('Clear all fields? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    masterFields.forEach(el => { el.value = ''; });
+    editableFields.forEach(el => { el.innerHTML = ''; });
+    updateWordCounts();
+  }
+}
+
+function downloadAll() {
+  const data = { master: {}, fields: {} };
+  masterFields.forEach(el => { data.master[el.dataset.master] = el.value; });
+  editableFields.forEach(el => { data.fields[el.dataset.field] = el.innerText; });
+
+  const md = `---\ntitle: "Author Bios"\ndescription: "Generated from Free Author Media Kit"\ncategory: "author-bio"\nversion: "1.0"\n---\n\n# Author Bio Templates\n\n## Master Details\n${Object.entries(data.master).map(([k,v]) => `- **${k}:** ${v}`).join('\n')}\n\n## 1. Micro Bio (${wordCountEls.micro.textContent})\n${data.fields.micro || ''}\n\n## 2. Short Bio (${wordCountEls.short.textContent})\n${data.fields.short || ''}\n\n## 3. Medium Bio (${wordCountEls.medium.textContent})\n${data.fields.medium || ''}\n\n## 4. Long Bio (${wordCountEls.long.textContent})\n${data.fields.long || ''}\n\n## Audience Variants\n### Tech/AI: ${data.fields['variant-tech'] || ''}\n### General/Trade: ${data.fields['variant-general'] || ''}\n### Literary/Book: ${data.fields['variant-literary'] || ''}\n### Healthcare/Education: ${data.fields['variant-health'] || ''}\n\n---\n*Template credit: Asdale Dynamics, LLC — Free Author Media Kit*`;
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'author-bios.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+masterFields.forEach(el => {
+  el.addEventListener('input', () => { applyMasterRefs(); clearTimeout(el.saveTimer); el.saveTimer = setTimeout(() => { save(); updateWordCounts(); }, 500); });
+  el.addEventListener('blur', () => { applyMasterRefs(); save(); updateWordCounts(); });
+});
+
+editableFields.forEach(el => {
+  el.addEventListener('input', () => { clearTimeout(el.saveTimer); el.saveTimer = setTimeout(() => { save(); updateWordCounts(); }, 500); });
+  el.addEventListener('blur', () => { save(); updateWordCounts(); });
+});
+
+load();
+</script>
+</body>
+</html>

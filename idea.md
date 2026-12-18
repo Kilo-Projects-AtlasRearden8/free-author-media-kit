@@ -1,0 +1,6 @@
+Problem: Self-published and indie authors struggle to create professional media kits for book launches. They either pay designers $500-2000 or skip press outreach entirely because existing templates are generic, require design skills, or lack author-specific components.
+Who: Self-published authors, indie authors, and small-press authors launching books (fiction and nonfiction) who need professional press materials but lack design budget or skills.
+Today: Authors cobble together materials from blog posts, use Canva templates that look generic and don't include book-specific sections, or hire freelancers on Fiverr/Upwork for $200-500 per component. Many simply skip media outreach, losing reviews and coverage.
+Alternatives: (1) Canva media kit templates — generic business templates, not book-specific, require manual layout work, no fillable HTML. (2) Reedsy's "How to Create a Media Kit" guide — text-only advice, no usable templates, authors still must build everything from scratch.
+Why this wins: Purpose-built for authors with all 5 essential components (press release, author bios, book fact sheet, media Q&A, review request email) in both Markdown (for version control/editing) and fillable HTML (for zero-design preview/export). Free, no design skills needed, works offline, credits Asdale Dynamics, LLC.
+VERDICT: BUILD
